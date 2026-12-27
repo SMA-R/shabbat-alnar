@@ -13,7 +13,6 @@
   </div>
 
   <div class="app-wrapper">
-    <!-- شاشة البداية -->
     <div id="setup-screen" class="card-box">
       <div class="camp-preview">⛺🔥✨</div>
       <h1>انصب مخيمك الشتوي</h1>
@@ -37,10 +36,7 @@
       <button id="create-mashab-btn" class="main-btn">ادخل المخيم 🔥</button>
     </div>
 
-    <!-- شاشة المخيم الرئيسية -->
     <div id="mashab-screen" class="hidden">
-      
-      <!-- شريط الأيقونات العائمة -->
       <div class="floating-nav">
         <button id="open-char-modal" class="icon-circle" title="تغيير الشخصية والاسم">🧥</button>
         <button id="fire-sound-btn" class="icon-circle" title="صوت الحطب">🔇</button>
@@ -56,11 +52,9 @@
         </div>
       </div>
 
-      <!-- المشهد البصري ثلاثي الأبعاد للمخيم (SVG Illustration) -->
       <div class="main-stage">
         <svg viewBox="0 0 400 290" class="camp-svg">
           <defs>
-            <!-- تدرجات السماء والرمال والوهج -->
             <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stop-color="#070d24"/>
               <stop offset="65%" stop-color="#16224a"/>
@@ -91,10 +85,8 @@
             </linearGradient>
           </defs>
 
-          <!-- السماء -->
           <rect width="400" height="290" fill="url(#skyGrad)"/>
 
-          <!-- النجوم -->
           <circle cx="50" cy="40" r="1.8" fill="#fff" class="star-twinkle"/>
           <circle cx="120" cy="25" r="1.2" fill="#fff8dc"/>
           <circle cx="190" cy="55" r="2" fill="#fff" class="star-twinkle"/>
@@ -103,80 +95,50 @@
           <circle cx="85" cy="85" r="1.2" fill="#fff"/>
           <circle cx="290" cy="80" r="1.4" fill="#fff8dc"/>
 
-          <!-- القمر وهالته -->
           <circle cx="325" cy="52" r="42" fill="url(#moonGlow)"/>
           <circle cx="325" cy="52" r="18" fill="#fffde7"/>
 
-          <!-- الكثبان الرملية الخلفية -->
           <path d="M0,185 Q120,145 250,180 T400,170 L400,290 L0,290 Z" fill="url(#sandBack)"/>
 
-          <!-- خيمة بيت الشعر (3D) -->
           <g transform="translate(115, 110)">
-            <!-- ظل الخيمة -->
             <ellipse cx="85" cy="78" rx="95" ry="12" fill="rgba(0,0,0,0.45)"/>
-            <!-- سقف بيت الشعر -->
             <path d="M25,20 Q85,5 145,20 L175,75 L-5,75 Z" fill="#1c1917" stroke="#3e2723" stroke-width="1.5"/>
-            <!-- خطوط السدو التراثية -->
             <line x1="25" y1="22" x2="145" y2="22" stroke="#d84315" stroke-width="3" stroke-dasharray="6,4"/>
-            <!-- مدخل الخيمة الدافئ -->
             <polygon points="45,22 125,22 140,75 30,75" fill="#3e2012"/>
-            <!-- أطناب وحبال الخيمة -->
             <line x1="25" y1="20" x2="-18" y2="78" stroke="#8d6e63" stroke-width="1.2"/>
             <line x1="145" y1="20" x2="188" y2="78" stroke="#8d6e63" stroke-width="1.2"/>
           </g>
 
-          <!-- الكثبان الرملية الأمامية -->
           <path d="M0,205 Q180,180 400,210 L400,290 L0,290 Z" fill="url(#sandFront)"/>
-
-          <!-- وهج النار على الرمل -->
           <ellipse cx="200" cy="240" rx="110" ry="38" fill="url(#fireGlow)"/>
 
-          <!-- الشخصية المرسومة (تتغير حسب اختيارك) -->
           <g id="svg-character" transform="translate(88, 178)">
-            <!-- ظل الشخصية -->
             <ellipse cx="22" cy="72" rx="22" ry="6" fill="rgba(0,0,0,0.4)"/>
-            <!-- الفروة / الجسم -->
             <path id="char-coat" d="M6,32 Q22,26 38,32 L44,70 L0,70 Z" fill="#5d4037" stroke="#3e2723" stroke-width="1.5"/>
-            <!-- بطانة الفروة -->
             <rect x="19" y="31" width="6" height="39" fill="#d7ccc8"/>
-            <!-- الرأس -->
             <circle cx="22" cy="18" r="12" fill="#f5cba7"/>
-            <!-- غطاء الرأس (شال/حجاب أو شماغ) -->
             <path id="char-headwear" d="M9,18 Q22,2 35,18 L37,34 L7,34 Z" fill="#212121"/>
-            <!-- العيون -->
             <circle cx="18" cy="18" r="1.5" fill="#212121"/>
             <circle cx="26" cy="18" r="1.5" fill="#212121"/>
           </g>
 
-          <!-- الدلة النحاسية والفناجيل -->
           <g transform="translate(268, 212)">
             <ellipse cx="22" cy="36" rx="24" ry="6" fill="rgba(0,0,0,0.4)"/>
-            <!-- جسم الدلة -->
             <path d="M12,15 C6,22 6,34 18,34 C30,34 30,22 24,15 Z" fill="#ffb300" stroke="#e65100" stroke-width="1"/>
-            <!-- غطاء الدلة -->
             <polygon points="13,15 23,15 18,7" fill="#ffa000"/>
-            <!-- مصب الدلة -->
             <path d="M10,20 Q0,15 2,10" fill="none" stroke="#ffb300" stroke-width="2.5" stroke-linecap="round"/>
-            <!-- يد الدلة -->
             <path d="M25,17 Q34,22 26,29" fill="none" stroke="#ffb300" stroke-width="2.5"/>
-            <!-- فناجيل قهوة -->
             <rect x="-8" y="28" width="7" height="7" rx="1" fill="#fff"/>
             <rect x="2" y="30" width="7" height="7" rx="1" fill="#fff"/>
           </g>
 
-          <!-- الحطب والنار المشتعلة في المنتصف -->
           <g id="campfire-group" transform="translate(200, 232)">
-            <!-- جذوع الحطب المتقاطعة -->
             <rect x="-32" y="4" width="64" height="9" rx="4" transform="rotate(14)" fill="#4e342e" stroke="#271915"/>
             <rect x="-32" y="4" width="64" height="9" rx="4" transform="rotate(-14)" fill="#3e2723" stroke="#1b110e"/>
             <rect x="-25" y="8" width="50" height="8" rx="4" fill="#5d4037"/>
-            
-            <!-- جمر متوهج -->
             <circle cx="-10" cy="8" r="3" fill="#ff3d00"/>
             <circle cx="8" cy="10" r="3.5" fill="#ff6d00"/>
             <circle cx="0" cy="6" r="2.5" fill="#ffab00"/>
-
-            <!-- ألسنة اللهب المتحركة -->
             <g id="svg-flames" class="flame-pulse">
               <path d="M0,-48 C18,-25 24,-5 0,8 C-24,-5 -18,-25 0,-48 Z" fill="url(#flameOuter)"/>
               <path d="M0,-32 C10,-15 14,-2 0,7 C-14,-2 -10,-15 0,-32 Z" fill="#fff59d"/>
@@ -184,7 +146,6 @@
           </g>
         </svg>
 
-        <!-- شريط السفرة والأكلات أسفل المشهد -->
         <div class="stage-food-bar">
           <div class="wood-pill">🪵 الحطب: <strong id="wood-count">0</strong></div>
           <div id="food-items" class="food-badges">☕ قهوة وتمر</div>
@@ -192,22 +153,49 @@
         </div>
       </div>
 
-      <!-- أزرار التحكم السفلية -->
       <div class="bottom-actions">
         <button id="open-modal-btn" class="main-btn">🪵 ارمِ حطبة وسالفة</button>
         <button id="open-messages-btn" class="secondary-btn">📜 السوالف المجمّعة (<span id="msg-count">0</span>)</button>
       </div>
     </div>
 
-    <!-- نافذة ١: إضافة حطبة وسالفة -->
     <div id="wood-modal" class="modal hidden">
       <div class="modal-content">
         <div class="modal-top">
           <h3>🪵 ارمِ حطبتك في النار</h3>
-          <button class="close-x" onclick="closeModal('wood-modal')">✕</button>
+          <button type="button" class="close-x" onclick="closeModal('wood-modal')">✕</button>
         </div>
         <label>نوع الحطب:</label>
         <select id="wood-type">
           <option value="سمر">🪵 حطب سمر</option>
           <option value="أرطى">🪵 حطب أرطى</option>
           <option value="غضا">🪵 حطب غضا</option>
+        </select>
+        <label>مشروبك مع الجلسة:</label>
+        <select id="drink-type">
+          <option value="☕ قهوة سعودية">☕ قهوة سعودية</option>
+          <option value="🍵 شاهي جمر">🍵 شاهي جمر</option>
+          <option value="🥛 حليب كرك">🥛 حليب كرك</option>
+        </select>
+        <input type="text" id="sender-name" placeholder="اسمك الكريم">
+        <textarea id="message-text" placeholder="اكتب سالفتك، بيت شعر، أو دعوة..."></textarea>
+        <button type="button" id="submit-wood-btn" class="main-btn">ارمها في النار 🔥</button>
+      </div>
+    </div>
+
+    <div id="char-modal" class="modal hidden">
+      <div class="modal-content">
+        <div class="modal-top">
+          <h3>🧥 شخصيتك واسم المخيم</h3>
+          <button type="button" class="close-x" onclick="closeModal('char-modal')">✕</button>
+        </div>
+        <label>اسم المخيم:</label>
+        <input type="text" id="edit-owner-name" placeholder="اسم المخيم">
+        <label>الشخصية:</label>
+        <div class="options-row" id="modal-gender">
+          <button type="button" class="opt-btn" data-val="girl">بنت 👩🏻</button>
+          <button type="button" class="opt-btn" data-val="boy">ولد 🧔🏻</button>
+        </div>
+        <label>اللبس الشتوي:</label>
+        <div class="options-row" id="modal-outfit">
+          <button type="button" class="opt-btn" data-val="farwah">فروة شتوية</button>
