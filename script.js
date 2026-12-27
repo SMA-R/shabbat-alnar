@@ -1,17 +1,29 @@
-var savedMsgs = localStorage.getItem('mashabMessages');
-var messages = savedMsgs ? JSON.parse(savedMsgs) : [];
-
-var savedProf = localStorage.getItem('mashabProfile');
-var userProfile = savedProf ? JSON.parse(savedProf) : {
-  name: '',
-  gender: 'girl',
-  outfit: 'farwah'
+var firebaseConfig = {
+  apiKey: "AIzaSyAn74SuqonMp-7OVZ5YXYp4-rmdsze_yFc",
+  authDomain: "https://firebaseapp.com",
+  projectId: "shabbat-alnar",
+  storageBucket: "shabbat-alnar.firebasestorage.app",
+  messagingSenderId: "1083031215714",
+  appId: "1:1083031215714:web:04828f4cc0a0baa114bb3b"
 };
 
+firebase.initializeApp(firebaseConfig);
+var db = firebase.firestore();
+
+var urlParams = new URLSearchParams(window.location.search);
+var campId = urlParams.get('id');
+var myLocalCampId = localStorage.getItem('myCampId');
+
+var messages = [];
+var userProfile = { name: '', gender: 'girl', outfit: 'farwah' };
 var isSamrahStarted = false;
 var isSoundPlaying = false;
 var audioCtx = null;
 var fireNode = null;
+
+function generateId() {
+  return Math.random().toString(36).substring(2, 9);
+}
 
 function openModal(id) {
   var el = document.getElementById(id);
@@ -39,7 +51,7 @@ function selectOption(groupId, key, val) {
   updateActiveButtons(groupId, val);
 }
 
-function renderCamp() {
+function applyCharacterVisuals() {
   var titleName = userProfile.name.indexOf('مخيم') === 0 ? userProfile.name : 'مخيم ' + userProfile.name;
   document.getElementById('mashab-title').innerText = '⛺ ' + titleName;
 
@@ -70,25 +82,78 @@ function renderCamp() {
       shawlWrap.classList.remove('hidden');
     }
   }
-
-  document.getElementById('setup-screen').classList.add('hidden');
-  document.getElementById('mashab-screen').classList.remove('hidden');
-  renderMessagesAndFood();
 }
 
-if (userProfile.name) {
-  renderCamp();
+function loadCampFromCloud(targetId) {
+  db.collection('camps').doc(targetId).onSnapshot(function(doc) {
+    if (doc.exists) {
+      var data = doc.data();
+      userProfile.name = data.name || 'مخيمنا';
+      userProfile.gender = data.gender || 'girl';
+      userProfile.outfit = data.outfit || 'farwah';
+      messages = data.messages || [];
+
+      applyCharacterVisuals();
+      document.getElementById('setup-screen').classList.add('hidden');
+      document.getElementById('mashab-screen').classList.remove('hidden');
+
+      var isOwner = (myLocalCampId === targetId);
+      document.getElementById('char-settings-btn').style.display = isOwner ? 'flex' : 'none';
+      document.getElementById('toggle-samrah-btn').style.display = isOwner ? 'inline-block' : 'none';
+      if (!isOwner) {
+        document.getElementById('new-camp-btn').classList.remove('hidden');
+      }
+
+      renderMessagesAndFood();
+    } else {
+      alert('عذراً، هذا المخيم غير موجود! يمكنك إنشاء مخيمك الآن.');
+      window.history.replaceState({}, '', window.location.pathname);
+    }
+  });
 }
 
+if (campId) {
+  loadCampFromCloud(campId);
+} else if (myLocalCampId) {
+  window.history.replaceState({}, '', '?id=' + myLocalCampId);
+  campId = myLocalCampId;
+  loadCampFromCloud(campId);
+}
 function createMashab() {
   var nameVal = document.getElementById('owner-name-input').value.trim();
   if (!nameVal) {
-    alert('اكتب اسمك أول عشان ننصب لك المخيم!');
+    alert('اكتب اسم لمخيمك أول عشان ننصبه لك!');
     return;
   }
+  var btn = document.getElementById('create-btn');
+  btn.innerText = 'جاري نصب المخيم... ⏳';
+  btn.disabled = true;
+
+  var newId = generateId();
   userProfile.name = nameVal;
-  localStorage.setItem('mashabProfile', JSON.stringify(userProfile));
-  renderCamp();
+
+  db.collection('camps').doc(newId).set({
+    name: userProfile.name,
+    gender: userProfile.gender,
+    outfit: userProfile.outfit,
+    messages: [],
+    createdAt: new Date().toISOString()
+  }).then(function() {
+    localStorage.setItem('myCampId', newId);
+    myLocalCampId = newId;
+    campId = newId;
+    window.history.replaceState({}, '', '?id=' + newId);
+    loadCampFromCloud(newId);
+  }).catch(function(err) {
+    alert('حدث خطأ في الاتصال: ' + err.message);
+    btn.innerText = 'ادخل المخيم 🔥';
+    btn.disabled = false;
+  });
+}
+
+function createNewCampForVisitor() {
+  localStorage.removeItem('myCampId');
+  window.location.href = window.location.pathname;
 }
 
 function openCharSettings() {
@@ -101,9 +166,13 @@ function openCharSettings() {
 function saveCharSettings() {
   var newName = document.getElementById('edit-owner-name').value.trim();
   if (newName) userProfile.name = newName;
-  localStorage.setItem('mashabProfile', JSON.stringify(userProfile));
-  renderCamp();
-  closeModal('char-modal');
+  db.collection('camps').doc(campId).update({
+    name: userProfile.name,
+    gender: userProfile.gender,
+    outfit: userProfile.outfit
+  }).then(function() {
+    closeModal('char-modal');
+  });
 }
 
 function watchTv() {
@@ -138,13 +207,8 @@ function startFireCrackling() {
 }
 
 function stopFireCrackling() {
-  if (fireNode) {
-    fireNode.stop();
-    fireNode.disconnect();
-  }
-  if (audioCtx) {
-    audioCtx.close();
-  }
+  if (fireNode) { fireNode.stop(); fireNode.disconnect(); }
+  if (audioCtx) { audioCtx.close(); }
 }
 
 function toggleFireSound() {
@@ -163,10 +227,11 @@ function toggleFireSound() {
 
 function shareCamp() {
   var titleName = userProfile.name.indexOf('مخيم') === 0 ? userProfile.name : 'مخيم ' + userProfile.name;
-  var shareText = '⛺🔥 حياكم الله في ' + titleName + '!\nليلة قمرا ونجوم.. ارمِ حطبتك في النار وخلّ سالفتك للسمرة 🪵☕\nالرابط: ' + window.location.href;
+  var shareUrl = window.location.origin + window.location.pathname + '?id=' + campId;
+  var shareText = '⛺🔥 حياكم الله في ' + titleName + '!\nليلة قمرا ونجوم.. ارمِ حطبتك في النار وخلّ سالفتك للسمرة 🪵☕\nالرابط: ' + shareUrl;
   if (navigator.clipboard) {
     navigator.clipboard.writeText(shareText).then(function() {
-      alert('✅ تم نسخ رسالة الدعوة والرابط! الصقها الحين لأصحابك.');
+      alert('✅ تم نسخ رسالة الدعوة ورابط مخيمك الخاص! الصقه الحين لأصحابك.');
     });
   } else {
     alert(shareText);
@@ -248,12 +313,26 @@ function submitWood() {
     return;
   }
 
-  messages.push({ sender: senderName, wood: wood, drink: drink, text: message });
-  localStorage.setItem('mashabMessages', JSON.stringify(messages));
-  renderMessagesAndFood();
+  var btn = document.getElementById('submit-wood-btn');
+  btn.innerText = 'جاري رمي الحطبة... 🔥';
+  btn.disabled = true;
 
-  alert('تسلم يا ' + senderName + '! انرمت حطبتك في النار 🔥');
-  document.getElementById('sender-name').value = '';
-  document.getElementById('message-text').value = '';
-  closeModal('wood-modal');
+  var newMsg = { sender: senderName, wood: wood, drink: drink, text: message };
+
+  db.collection('camps').doc(campId).update({
+    messages: firebase.firestore.FieldValue.arrayUnion(newMsg)
+  }).then(function() {
+    alert('تسلم يا ' + senderName + '! انرمت حطبتك في النار ووصلت لصاحب المخيم 🔥');
+    document.getElementById('sender-name').value = '';
+    document.getElementById('message-text').value = '';
+    btn.innerText = 'ارمها في النار 🔥';
+    btn.disabled = false;
+    closeModal('wood-modal');
+  }).catch(function(err) {
+    alert('حدث خطأ أثناء الإرسال: ' + err.message);
+    btn.innerText = 'ارمها في النار 🔥';
+    btn.disabled = false;
+  });
 }
+
+
