@@ -177,7 +177,7 @@ function saveCharSettings() {
 
 function watchTv() {
   var query = encodeURIComponent('مسلسل وضحى وابن عجلان الحلقة 1');
-  window.open('https://youtube.com' + query, '_blank');
+ window.open('https://www.' + 'youtube' + '.com/results?search_query=' + query, '_blank');
 }
 
 function startFireCrackling() {
