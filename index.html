@@ -3,20 +3,28 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>شبّة النار 🔥</title>
+  <title>شبّة النار والمخيم 🏕️🔥</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
 
+  <!-- سماء القمرا والنجوم في الخلفية -->
+  <div class="night-sky">
+    <div class="moon">🌕</div>
+    <div class="stars"></div>
+  </div>
+
   <div class="container">
+    <!-- شاشة البداية -->
     <div id="setup-screen">
-      <div class="welcome-icon">🏕️🔥</div>
-      <h1>افتح مشبّك الشتوي</h1>
-      <p class="subtitle">سمّ مشبك باسمك، واجمع فيه حطب وسوالف أصحابك لين ليلة السمرة</p>
-      <input type="text" id="owner-name-input" placeholder="اكتب اسمك (مثلاً: أبو فلان أو العائلة)">
-      <button id="create-mashab-btn" class="main-btn">افتح المشب 🔥</button>
+      <div class="camp-preview">⛺🔥✨</div>
+      <h1>انصب خيمتك وشبّ نارك</h1>
+      <p class="subtitle">سمّ مخيمك باسمك، واجمع فيه حطب وسوالف أصحابك تحت القمرا والنجوم</p>
+      <input type="text" id="owner-name-input" placeholder="اكتب اسمك (مثلاً: مخيم أبو فلان أو العائلة)">
+      <button id="create-mashab-btn" class="main-btn">انصب المخيم 🔥</button>
     </div>
 
+    <!-- شاشة المخيم الرئيسية -->
     <div id="mashab-screen" class="hidden">
       <div class="top-bar">
         <button id="change-name-btn" class="small-btn">تغيير الاسم ✏️</button>
@@ -24,39 +32,58 @@
         <button id="share-btn" class="small-btn share-highlight">📤 اعزم أصحابك</button>
       </div>
 
-      <h1 id="mashab-title">🔥 مشبّنا</h1>
-      <p class="subtitle">حياكم الله.. ارموا حطبكم وخلّوا سوالفكم للسمرة</p>
+      <h1 id="mashab-title">⛺ مخيمنا</h1>
+      <p class="subtitle">ليلة قمرا ونجوم.. ارمِ حطبتك وخلّ سالفتك للسمرة</p>
 
+      <!-- العداد التنازلي -->
       <div class="countdown-box">
         <div class="countdown-label">⏳ باقي على موعد السمرة (ليلة الجمعة ٩م):</div>
         <div id="countdown-timer" class="timer-digits">جاري الحساب...</div>
         <button id="toggle-samrah-btn" class="tiny-btn">🌙 فتح تجريبي للسوالف</button>
       </div>
 
-      <!-- تلفزيون المشب -->
+      <!-- تلفزيون المخيم -->
       <div id="tv-box" class="tv-container">
         <div class="tv-header">
-          <span>📺 تلفزيون المشب: وضحى وابن عجلان</span>
+          <span>📺 تلفزيون المخيم: وضحى وابن عجلان</span>
           <button id="toggle-tv-btn" class="tv-ctrl-btn">تصغير</button>
         </div>
         <div id="tv-screen" class="tv-retro-screen">
-          <div class="tv-static-overlay"></div>
-          <div class="tv-content">
-            <div class="tv-badge">القناة الأولى • دراما بدوية</div>
-            <div class="tv-show-title">مسلسل وضحى وابن عجلان</div>
-            <p class="tv-show-desc">أجواء السمرة والبادية في ليالي الشتاء</p>
-            <button id="watch-tv-btn" class="watch-btn">▶️ تشغيل المسلسل</button>
-          </div>
+          <div class="tv-badge">القناة الأولى • دراما بدوية</div>
+          <div class="tv-show-title">مسلسل وضحى وابن عجلان</div>
+          <p class="tv-show-desc">أجواء البادية والشتاء تحت النجوم</p>
+          <button id="watch-tv-btn" class="watch-btn">▶️ تشغيل المسلسل</button>
         </div>
       </div>
 
-      <div class="fire-area">
-        <div class="dallah-row">🫖 &nbsp;&nbsp; <span id="fire-emoji" class="fire-animated">🔥</span> &nbsp;&nbsp; 🫖</div>
-        <div class="wood-logs">🪵🪵🪵</div>
-        <p class="wood-counter">عدد الحطب المجموع: <span id="wood-count">0</span></p>
+      <!-- مشهد المخيم: بيت الشعر، القمر، النار والحطب -->
+      <div class="camp-scene">
+        <div class="scene-sky">
+          <span class="scene-star s1">✦</span>
+          <span class="scene-star s2">✧</span>
+          <span class="scene-moon">🌙</span>
+          <span class="scene-star s3">✦</span>
+        </div>
+        
+        <div class="tent-backdrop">⛺</div>
+        
+        <div class="campfire-spot">
+          <div class="dallah-row">
+            <span>☕</span>
+            <span>🫖</span>
+            <span id="fire-emoji" class="fire-animated">🔥</span>
+            <span>🫖</span>
+            <span>🌴</span>
+          </div>
+          <div class="wood-logs">🪵🪵🪵🪵</div>
+        </div>
+
+        <div class="sand-dune"></div>
+        
+        <p class="wood-counter">عدد الحطب في المشب: <span id="wood-count">0</span></p>
         
         <div id="food-status" class="food-box">
-          <p class="food-title">سفرة الجمر الحالية:</p>
+          <p class="food-title">🍽️ سفرة الجمر الحالية:</p>
           <div id="food-items" class="food-list">☕ قهوة وتمر (بداية الشبّة)</div>
           <p id="next-food-hint" class="hint-text">باقي ٣ حطبات وتنزل المراصيع!</p>
         </div>
@@ -65,23 +92,24 @@
       <button id="open-modal-btn" class="main-btn">🪵 ارمِ حطبة في النار</button>
 
       <div class="messages-section">
-        <h3>📜 سوالف الجلسة (<span id="msg-count">0</span>)</h3>
+        <h3>📜 سوالف السمرة (<span id="msg-count">0</span>)</h3>
         <p id="lock-status" class="lock-notice">🔒 السوالف مقفلة لين يخلص العداد وتبدأ السمرة</p>
         <div id="messages-list" class="messages-list"></div>
       </div>
     </div>
 
+    <!-- نافذة إضافة الحطبة والسالفة -->
     <div id="wood-modal" class="modal hidden">
       <div class="modal-content">
         <h3>جهّز حطبتك وسالفتك</h3>
         <label>نوع الحطب:</label>
         <select id="wood-type">
-          <option value="سمر">حطب سمر</option>
-          <option value="أرطى">حطب أرطى</option>
-          <option value="غضا">حطب غضا</option>
+          <option value="سمر">🪵 حطب سمر</option>
+          <option value="أرطى">🪵 حطب أرطى</option>
+          <option value="غضا">🪵 حطب غضا</option>
         </select>
 
-        <label>مشروبك مع الجلسة:</label>
+        <label>مشروبك تحت النجوم:</label>
         <select id="drink-type">
           <option value="☕ قهوة سعودية">☕ قهوة سعودية</option>
           <option value="🍵 شاهي جمر">🍵 شاهي جمر</option>
