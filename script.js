@@ -1,5 +1,8 @@
-let messages = JSON.parse(localStorage.getItem('mashabMessages')) || [];
-let userProfile = JSON.parse(localStorage.getItem('mashabProfile')) || {
+let savedMsgs = localStorage.getItem('mashabMessages');
+let messages = savedMsgs ? JSON.parse(savedMsgs) : new Array();
+
+let savedProf = localStorage.getItem('mashabProfile');
+let userProfile = savedProf ? JSON.parse(savedProf) : {
   name: '',
   gender: 'girl',
   outfit: 'farwah'
@@ -20,31 +23,63 @@ function closeModal(id) {
   if (el) el.classList.add('hidden');
 }
 
-function setupOptionGroup(groupId, callback) {
-  const buttons = document.querySelectorAll(`#${groupId} .opt-btn`);
+function updateActiveButtons(groupId, activeValue) {
+  const buttons = document.querySelectorAll('#' + groupId + ' .opt-btn');
   buttons.forEach(btn => {
-    btn.onclick = () => {
-      buttons.forEach(b => b.classList.remove('active'));
+    if (btn.getAttribute('data-val') === activeValue) {
       btn.classList.add('active');
-      callback(btn.dataset.val);
+    } else {
+      btn.classList.remove('active');
+    }
+  });
+}
+
+function setupOptionGroup(groupId, callback) {
+  const buttons = document.querySelectorAll('#' + groupId + ' .opt-btn');
+  buttons.forEach(btn => {
+    btn.onclick = function() {
+      const val = this.getAttribute('data-val');
+      updateActiveButtons(groupId, val);
+      callback(val);
     };
   });
 }
 
-setupOptionGroup('setup-gender', val => userProfile.gender = val);
-setupOptionGroup('setup-outfit', val => userProfile.outfit = val);
-setupOptionGroup('modal-gender', val => userProfile.gender = val);
-setupOptionGroup('modal-outfit', val => userProfile.outfit = val);
+setupOptionGroup('setup-gender', function(val) { userProfile.gender = val; });
+setupOptionGroup('setup-outfit', function(val) { userProfile.outfit = val; });
+setupOptionGroup('modal-gender', function(val) { userProfile.gender = val; });
+setupOptionGroup('modal-outfit', function(val) { userProfile.outfit = val; });
 
 function renderCamp() {
   const titleName = userProfile.name.startsWith('مخيم') ? userProfile.name : 'مخيم ' + userProfile.name;
   document.getElementById('mashab-title').innerText = '⛺ ' + titleName;
 
   const headwear = document.getElementById('char-headwear');
+  const agal = document.getElementById('char-agal');
   const coat = document.getElementById('char-coat');
-  if (headwear && coat) {
-    headwear.setAttribute('fill', userProfile.gender === 'boy' ? '#d32f2f' : '#212121');
-    coat.setAttribute('fill', userProfile.outfit === 'farwah' ? '#5d4037' : '#8d6e63');
+  const furTrim = document.getElementById('char-fur-trim');
+  const shawlWrap = document.getElementById('char-shawl-wrap');
+
+  if (headwear && agal) {
+    if (userProfile.gender === 'boy') {
+      headwear.setAttribute('fill', '#c62828');
+      agal.classList.remove('hidden');
+    } else {
+      headwear.setAttribute('fill', '#1c1c1c');
+      agal.classList.add('hidden');
+    }
+  }
+
+  if (coat && furTrim && shawlWrap) {
+    if (userProfile.outfit === 'farwah') {
+      coat.setAttribute('fill', '#4e342e');
+      furTrim.classList.remove('hidden');
+      shawlWrap.classList.add('hidden');
+    } else {
+      coat.setAttribute('fill', '#795548');
+      furTrim.classList.add('hidden');
+      shawlWrap.classList.remove('hidden');
+    }
   }
 
   document.getElementById('setup-screen').classList.add('hidden');
@@ -56,7 +91,7 @@ if (userProfile.name) {
   renderCamp();
 }
 
-document.getElementById('create-mashab-btn').onclick = () => {
+document.getElementById('create-mashab-btn').onclick = function() {
   const nameVal = document.getElementById('owner-name-input').value.trim();
   if (!nameVal) {
     alert('اكتب اسمك أول عشان ننصب لك المخيم!');
@@ -67,12 +102,14 @@ document.getElementById('create-mashab-btn').onclick = () => {
   renderCamp();
 };
 
-document.getElementById('open-char-modal').onclick = () => {
+document.getElementById('open-char-modal').onclick = function() {
   document.getElementById('edit-owner-name').value = userProfile.name;
+  updateActiveButtons('modal-gender', userProfile.gender);
+  updateActiveButtons('modal-outfit', userProfile.outfit);
   openModal('char-modal');
 };
 
-document.getElementById('save-char-btn').onclick = () => {
+document.getElementById('save-char-btn').onclick = function() {
   const newName = document.getElementById('edit-owner-name').value.trim();
   if (newName) userProfile.name = newName;
   localStorage.setItem('mashabProfile', JSON.stringify(userProfile));
@@ -80,17 +117,18 @@ document.getElementById('save-char-btn').onclick = () => {
   closeModal('char-modal');
 };
 
-document.getElementById('open-tv-modal').onclick = () => openModal('tv-modal');
-document.getElementById('open-modal-btn').onclick = () => openModal('wood-modal');
-document.getElementById('open-messages-btn').onclick = () => openModal('messages-modal');
+document.getElementById('open-tv-modal').onclick = function() { openModal('tv-modal'); };
+document.getElementById('open-modal-btn').onclick = function() { openModal('wood-modal'); };
+document.getElementById('open-messages-btn').onclick = function() { openModal('messages-modal'); };
 
-document.getElementById('watch-tv-btn').onclick = () => {
+document.getElementById('watch-tv-btn').onclick = function() {
   const query = encodeURIComponent('مسلسل وضحى وابن عجلان الحلقة 1');
   window.open('https://youtube.com' + query, '_blank');
 };
 
 function startFireCrackling() {
-  audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+  audioCtx = new AudioContextClass();
   const bufferSize = audioCtx.sampleRate * 3;
   const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
   const data = buffer.getChannelData(0);
@@ -125,7 +163,7 @@ function stopFireCrackling() {
 }
 
 const fireSoundBtn = document.getElementById('fire-sound-btn');
-fireSoundBtn.onclick = () => {
+fireSoundBtn.onclick = function() {
   if (isSoundPlaying) {
     stopFireCrackling();
     fireSoundBtn.innerText = '🔇';
@@ -138,11 +176,11 @@ fireSoundBtn.onclick = () => {
   isSoundPlaying = !isSoundPlaying;
 };
 
-document.getElementById('share-btn').onclick = () => {
+document.getElementById('share-btn').onclick = function() {
   const titleName = userProfile.name.startsWith('مخيم') ? userProfile.name : 'مخيم ' + userProfile.name;
-  const shareText = `⛺🔥 حياكم الله في ${titleName}!\nليلة قمرا ونجوم.. ارمِ حطبتك في النار وخلّ سالفتك للسمرة 🪵☕\nالرابط: ${window.location.href}`;
+  const shareText = '⛺🔥 حياكم الله في ' + titleName + '!\nليلة قمرا ونجوم.. ارمِ حطبتك في النار وخلّ سالفتك للسمرة 🪵☕\nالرابط: ' + window.location.href;
   if (navigator.clipboard) {
-    navigator.clipboard.writeText(shareText).then(() => {
+    navigator.clipboard.writeText(shareText).then(function() {
       alert('✅ تم نسخ رسالة الدعوة والرابط! الصقها الحين لأصحابك.');
     });
   } else {
@@ -150,7 +188,7 @@ document.getElementById('share-btn').onclick = () => {
   }
 };
 
-setInterval(() => {
+setInterval(function() {
   const now = new Date();
   const target = new Date(now);
   const daysUntilThursday = (4 - now.getDay() + 7) % 7;
@@ -164,7 +202,7 @@ setInterval(() => {
   const m = Math.floor((diff / 1000 / 60) % 60);
   const s = Math.floor((diff / 1000) % 60);
 
-  document.getElementById('countdown-timer').innerText = `${d}ي : ${h}س : ${m}د : ${s}ث`;
+  document.getElementById('countdown-timer').innerText = d + 'ي : ' + h + 'س : ' + m + 'د : ' + s + 'ث';
 }, 1000);
 
 document.getElementById('toggle-samrah-btn').onclick = function() {
@@ -182,7 +220,7 @@ function renderMessagesAndFood() {
   const flames = document.getElementById('svg-flames');
   if (flames) {
     const scale = Math.min(1 + (count * 0.08), 1.6);
-    flames.style.transform = `scale(${scale})`;
+    flames.style.transform = 'scale(' + scale + ')';
   }
 
   let foods = ['☕ قهوة وتمر'];
@@ -191,9 +229,9 @@ function renderMessagesAndFood() {
   if (count >= 5) foods.push('🍯 حنيني');
   if (count >= 8) foods.push('🍲 كبسة');
 
-  if (count < 3) hint = `باقي ${3 - count} حطبة وتنزل المراصيع!`;
-  else if (count < 5) hint = `باقي ${5 - count} حطبة ويجهز الحنيني!`;
-  else if (count < 8) hint = `باقي ${8 - count} حطبة وننصب قدر الكبسة!`;
+  if (count < 3) hint = 'باقي ' + (3 - count) + ' حطبة وتنزل المراصيع!';
+  else if (count < 5) hint = 'باقي ' + (5 - count) + ' حطبة ويجهز الحنيني!';
+  else if (count < 8) hint = 'باقي ' + (8 - count) + ' حطبة وننصب قدر الكبسة!';
   else hint = 'ما شاء الله! اكتملت وليمة المخيم 🔥';
 
   document.getElementById('food-items').innerText = foods.join(' • ');
@@ -201,24 +239,18 @@ function renderMessagesAndFood() {
 
   const list = document.getElementById('messages-list');
   list.innerHTML = '';
-  messages.forEach(item => {
+  messages.forEach(function(item) {
     const card = document.createElement('div');
     card.className = 'msg-card';
     const textClass = isSamrahStarted ? 'msg-body' : 'msg-body blurred-text';
     const textContent = isSamrahStarted ? item.text : 'هذه السالفة مخفية لين تبدأ السمرة';
 
-    card.innerHTML = `
-      <div class="msg-header">
-        <span>👤 ${item.sender} (حطب ${item.wood})</span>
-        <span>${item.drink}</span>
-      </div>
-      <div class="${textClass}">${textContent}</div>
-    `;
+    card.innerHTML = '<div class="msg-header"><span>👤 ' + item.sender + ' (حطب ' + item.wood + ')</span><span>' + item.drink + '</span></div><div class="' + textClass + '">' + textContent + '</div>';
     list.appendChild(card);
   });
 }
 
-document.getElementById('submit-wood-btn').onclick = () => {
+document.getElementById('submit-wood-btn').onclick = function() {
   const senderName = document.getElementById('sender-name').value.trim();
   const message = document.getElementById('message-text').value.trim();
   const wood = document.getElementById('wood-type').value;
@@ -229,7 +261,7 @@ document.getElementById('submit-wood-btn').onclick = () => {
     return;
   }
 
-  messages.push({ sender: senderName, wood, drink, text: message });
+  messages.push({ sender: senderName, wood: wood, drink: drink, text: message });
   localStorage.setItem('mashabMessages', JSON.stringify(messages));
   renderMessagesAndFood();
 
