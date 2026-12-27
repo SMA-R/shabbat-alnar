@@ -1,14 +1,5 @@
-var firebaseConfig = {
-  apiKey: "AIzaSyAn74SuqonMp-7OVZ5YXYp4-rmdsze_yFc",
-  authDomain: "https://firebaseapp.com",
-  projectId: "shabbat-alnar",
-  storageBucket: "shabbat-alnar.firebasestorage.app",
-  messagingSenderId: "1083031215714",
-  appId: "1:1083031215714:web:04828f4cc0a0baa114bb3b"
-};
-
-firebase.initializeApp(firebaseConfig);
-var db = firebase.firestore();
+var PROJECT_ID = "shabbat-alnar";
+var BASE_URL = "https://firestore." + "https://googleapis.com" + PROJECT_ID + "/databases/(default)/documents/camps";
 
 var urlParams = new URLSearchParams(window.location.search);
 var campId = urlParams.get('id');
@@ -85,31 +76,33 @@ function applyCharacterVisuals() {
 }
 
 function loadCampFromCloud(targetId) {
-  db.collection('camps').doc(targetId).onSnapshot(function(doc) {
-    if (doc.exists) {
-      var data = doc.data();
-      userProfile.name = data.name || 'مخيمنا';
-      userProfile.gender = data.gender || 'girl';
-      userProfile.outfit = data.outfit || 'farwah';
-      messages = data.messages || [];
+  fetch(BASE_URL + "/" + targetId)
+    .then(function(res) { return res.json(); })
+    .then(function(data) {
+      if (data.fields) {
+        var f = data.fields;
+        userProfile.name = f.name ? f.name.stringValue : 'مخيمنا';
+        userProfile.gender = f.gender ? f.gender.stringValue : 'girl';
+        userProfile.outfit = f.outfit ? f.outfit.stringValue : 'farwah';
+        var rawMsgs = f.messagesJson ? f.messagesJson.stringValue : '[]';
+        messages = JSON.parse(rawMsgs);
 
-      applyCharacterVisuals();
-      document.getElementById('setup-screen').classList.add('hidden');
-      document.getElementById('mashab-screen').classList.remove('hidden');
+        applyCharacterVisuals();
+        document.getElementById('setup-screen').classList.add('hidden');
+        document.getElementById('mashab-screen').classList.remove('hidden');
 
-      var isOwner = (myLocalCampId === targetId);
-      document.getElementById('char-settings-btn').style.display = isOwner ? 'flex' : 'none';
-      document.getElementById('toggle-samrah-btn').style.display = isOwner ? 'inline-block' : 'none';
-      if (!isOwner) {
-        document.getElementById('new-camp-btn').classList.remove('hidden');
+        var isOwner = (myLocalCampId === targetId);
+        document.getElementById('char-settings-btn').style.display = isOwner ? 'flex' : 'none';
+        document.getElementById('toggle-samrah-btn').style.display = isOwner ? 'inline-block' : 'none';
+        if (!isOwner) {
+          document.getElementById('new-camp-btn').classList.remove('hidden');
+        }
+        renderMessagesAndFood();
+      } else {
+        alert('عذراً، هذا المخيم غير موجود! يمكنك إنشاء مخيمك الآن.');
+        window.history.replaceState({}, '', window.location.pathname);
       }
-
-      renderMessagesAndFood();
-    } else {
-      alert('عذراً، هذا المخيم غير موجود! يمكنك إنشاء مخيمك الآن.');
-      window.history.replaceState({}, '', window.location.pathname);
-    }
-  });
+    });
 }
 
 if (campId) {
@@ -119,6 +112,25 @@ if (campId) {
   campId = myLocalCampId;
   loadCampFromCloud(campId);
 }
+function saveCampToCloud(targetId, callback) {
+  var payload = {
+    fields: {
+      name: { stringValue: userProfile.name },
+      gender: { stringValue: userProfile.gender },
+      outfit: { stringValue: userProfile.outfit },
+      messagesJson: { stringValue: JSON.stringify(messages) }
+    }
+  };
+  fetch(BASE_URL + "/" + targetId, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload)
+  })
+  .then(function(res) { return res.json(); })
+  .then(function() { if (callback) callback(); })
+  .catch(function(err) { alert('حدث خطأ في الاتصال: ' + err.message); });
+}
+
 function createMashab() {
   var nameVal = document.getElementById('owner-name-input').value.trim();
   if (!nameVal) {
@@ -131,23 +143,14 @@ function createMashab() {
 
   var newId = generateId();
   userProfile.name = nameVal;
+  messages = [];
 
-  db.collection('camps').doc(newId).set({
-    name: userProfile.name,
-    gender: userProfile.gender,
-    outfit: userProfile.outfit,
-    messages: [],
-    createdAt: new Date().toISOString()
-  }).then(function() {
+  saveCampToCloud(newId, function() {
     localStorage.setItem('myCampId', newId);
     myLocalCampId = newId;
     campId = newId;
     window.history.replaceState({}, '', '?id=' + newId);
     loadCampFromCloud(newId);
-  }).catch(function(err) {
-    alert('حدث خطأ في الاتصال: ' + err.message);
-    btn.innerText = 'ادخل المخيم 🔥';
-    btn.disabled = false;
   });
 }
 
@@ -166,11 +169,8 @@ function openCharSettings() {
 function saveCharSettings() {
   var newName = document.getElementById('edit-owner-name').value.trim();
   if (newName) userProfile.name = newName;
-  db.collection('camps').doc(campId).update({
-    name: userProfile.name,
-    gender: userProfile.gender,
-    outfit: userProfile.outfit
-  }).then(function() {
+  saveCampToCloud(campId, function() {
+    applyCharacterVisuals();
     closeModal('char-modal');
   });
 }
@@ -318,21 +318,18 @@ function submitWood() {
   btn.disabled = true;
 
   var newMsg = { sender: senderName, wood: wood, drink: drink, text: message };
+  messages.push(newMsg);
 
-  db.collection('camps').doc(campId).update({
-    messages: firebase.firestore.FieldValue.arrayUnion(newMsg)
-  }).then(function() {
+  saveCampToCloud(campId, function() {
+    renderMessagesAndFood();
     alert('تسلم يا ' + senderName + '! انرمت حطبتك في النار ووصلت لصاحب المخيم 🔥');
     document.getElementById('sender-name').value = '';
     document.getElementById('message-text').value = '';
     btn.innerText = 'ارمها في النار 🔥';
     btn.disabled = false;
     closeModal('wood-modal');
-  }).catch(function(err) {
-    alert('حدث خطأ أثناء الإرسال: ' + err.message);
-    btn.innerText = 'ارمها في النار 🔥';
-    btn.disabled = false;
   });
 }
+
 
 
