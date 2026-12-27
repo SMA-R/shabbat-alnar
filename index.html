@@ -7,16 +7,12 @@
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-
   <div class="app-wrapper">
-    <!-- شاشة البداية -->
     <div id="setup-screen" class="card-box">
       <div class="camp-preview">⛺🔥✨</div>
       <h1>انصب مخيمك الشتوي</h1>
       <p class="subtitle">سمّ مخيمك واختر شخصيتك الشتوية قبل ما تستقبل ضيوفك</p>
-      
       <input type="text" id="owner-name-input" placeholder="اكتب اسمك (مثلاً: مخيم سمر)">
-      
       <div class="char-picker-mini">
         <label>اختر شخصيتك:</label>
         <div class="options-row" id="setup-gender">
@@ -29,11 +25,9 @@
           <button type="button" class="opt-btn" data-val="shawl" onclick="selectOption('setup-outfit', 'outfit', 'shawl')">شال دافئ</button>
         </div>
       </div>
-
       <button type="button" class="main-btn" onclick="createMashab()">ادخل المخيم 🔥</button>
     </div>
 
-    <!-- شاشة المخيم الرئيسية -->
     <div id="mashab-screen" class="hidden">
       <div class="floating-nav">
         <button type="button" class="icon-circle" onclick="openCharSettings()">🧥</button>
@@ -41,51 +35,26 @@
         <button type="button" class="icon-circle" onclick="openModal('tv-modal')">📺</button>
         <button type="button" class="icon-circle share-circle" onclick="shareCamp()">📤</button>
       </div>
-
       <div class="header-info">
         <h1 id="mashab-title">⛺ مخيم سمر</h1>
-        <div class="timer-pill">
-          <span>⏳ السمرة: </span>
-          <span id="countdown-timer">جاري الحساب...</span>
-        </div>
+        <div class="timer-pill"><span>⏳ السمرة: </span><span id="countdown-timer">جاري الحساب...</span></div>
       </div>
-
       <div class="main-stage">
         <svg viewBox="0 0 400 290" class="camp-svg">
           <defs>
-            <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#070d24"/>
-              <stop offset="65%" stop-color="#16224a"/>
-              <stop offset="100%" stop-color="#2b1d2e"/>
-            </linearGradient>
-            <radialGradient id="moonGlow" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#fffde7" stop-opacity="0.9"/>
-              <stop offset="100%" stop-color="#fff59d" stop-opacity="0"/>
-            </radialGradient>
-            <linearGradient id="sandBack" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#5c3a21"/>
-              <stop offset="100%" stop-color="#3b2313"/>
-            </linearGradient>
-            <linearGradient id="sandFront" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#7a4e2d"/>
-              <stop offset="100%" stop-color="#2e1a0d"/>
-            </linearGradient>
-            <linearGradient id="flameOuter" x1="0" y1="1" x2="0" y2="0">
-              <stop offset="0%" stop-color="#d84315"/>
-              <stop offset="60%" stop-color="#ff9800"/>
-              <stop offset="100%" stop-color="#ffeb3b"/>
-            </linearGradient>
+            <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#070d24"/><stop offset="65%" stop-color="#16224a"/><stop offset="100%" stop-color="#2b1d2e"/></linearGradient>
+            <radialGradient id="moonGlow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#fffde7" stop-opacity="0.9"/><stop offset="100%" stop-color="#fff59d" stop-opacity="0"/></radialGradient>
+            <linearGradient id="sandBack" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5c3a21"/><stop offset="100%" stop-color="#3b2313"/></linearGradient>
+            <linearGradient id="sandFront" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7a4e2d"/><stop offset="100%" stop-color="#2e1a0d"/></linearGradient>
+            <linearGradient id="flameOuter" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="#d84315"/><stop offset="60%" stop-color="#ff9800"/><stop offset="100%" stop-color="#ffeb3b"/></linearGradient>
           </defs>
-
           <rect width="400" height="290" fill="url(#skyGrad)"/>
           <circle cx="50" cy="40" r="1.8" fill="#fff" class="star-twinkle"/>
           <circle cx="190" cy="55" r="2" fill="#fff" class="star-twinkle"/>
           <circle cx="350" cy="65" r="1.8" fill="#fff" class="star-twinkle"/>
           <circle cx="325" cy="52" r="42" fill="url(#moonGlow)"/>
           <circle cx="325" cy="52" r="18" fill="#fffde7"/>
-
           <path d="M0,185 Q120,145 250,180 T400,170 L400,290 L0,290 Z" fill="url(#sandBack)"/>
-
           <g transform="translate(115, 110)">
             <ellipse cx="85" cy="78" rx="95" ry="12" fill="rgba(0,0,0,0.45)"/>
             <path d="M25,20 Q85,5 145,20 L175,75 L-5,75 Z" fill="#1c1917" stroke="#3e2723" stroke-width="1.5"/>
@@ -94,10 +63,7 @@
             <line x1="25" y1="20" x2="-18" y2="78" stroke="#8d6e63" stroke-width="1.2"/>
             <line x1="145" y1="20" x2="188" y2="78" stroke="#8d6e63" stroke-width="1.2"/>
           </g>
-
           <path d="M0,205 Q180,180 400,210 L400,290 L0,290 Z" fill="url(#sandFront)"/>
-
-          <!-- الشخصية -->
           <g id="svg-character" transform="translate(88, 178)">
             <ellipse cx="22" cy="72" rx="22" ry="6" fill="rgba(0,0,0,0.4)"/>
             <path id="char-coat" d="M6,32 Q22,26 38,32 L44,70 L0,70 Z" fill="#4e342e" stroke="#271915" stroke-width="1.5"/>
@@ -109,8 +75,6 @@
             <circle cx="18" cy="18" r="1.5" fill="#212121"/>
             <circle cx="26" cy="18" r="1.5" fill="#212121"/>
           </g>
-
-          <!-- الدلة -->
           <g transform="translate(268, 212)">
             <ellipse cx="22" cy="36" rx="24" ry="6" fill="rgba(0,0,0,0.4)"/>
             <path d="M12,15 C6,22 6,34 18,34 C30,34 30,22 24,15 Z" fill="#ffb300"/>
@@ -119,8 +83,6 @@
             <path d="M25,17 Q34,22 26,29" fill="none" stroke="#ffb300" stroke-width="2.5"/>
             <rect x="-8" y="28" width="7" height="7" rx="1" fill="#fff"/>
           </g>
-
-          <!-- النار -->
           <g id="campfire-group" transform="translate(200, 232)">
             <rect x="-32" y="4" width="64" height="9" rx="4" transform="rotate(14)" fill="#4e342e"/>
             <rect x="-32" y="4" width="64" height="9" rx="4" transform="rotate(-14)" fill="#3e2723"/>
@@ -130,22 +92,17 @@
             </g>
           </g>
         </svg>
-
         <div class="stage-food-bar">
           <div class="wood-pill">🪵 الحطب: <strong id="wood-count">0</strong></div>
           <div id="food-items" class="food-badges">☕ قهوة وتمر</div>
           <div id="next-food-hint" class="mini-hint">باقي ٣ حطبات وتنزل المراصيع!</div>
         </div>
       </div>
-
       <div class="bottom-actions">
         <button type="button" class="main-btn" onclick="openModal('wood-modal')">🪵 ارمِ حطبة وسالفة</button>
         <button type="button" class="secondary-btn" onclick="openModal('messages-modal')">📜 السوالف المجمّعة (<span id="msg-count">0</span>)</button>
       </div>
-    </div>
-
-    <!-- نافذة الحطب -->
-    <div id="wood-modal" class="modal hidden">
+      <div id="wood-modal" class="modal hidden">
       <div class="modal-content">
         <div class="modal-top">
           <h3>🪵 ارمِ حطبتك في النار</h3>
@@ -169,7 +126,6 @@
       </div>
     </div>
 
-    <!-- نافذة الشخصية -->
     <div id="char-modal" class="modal hidden">
       <div class="modal-content">
         <div class="modal-top">
@@ -192,5 +148,36 @@
       </div>
     </div>
 
-    <!-- نافذة التلفزيون -->
     <div id="tv-modal" class="modal hidden">
+      <div class="modal-content">
+        <div class="modal-top">
+          <h3>📺 تلفزيون المخيم</h3>
+          <button type="button" class="close-x" onclick="closeModal('tv-modal')">✕</button>
+        </div>
+        <div class="tv-retro-screen">
+          <div class="tv-badge">القناة الأولى • دراما بدوية</div>
+          <div class="tv-show-title">مسلسل وضحى وابن عجلان</div>
+          <p class="tv-show-desc">أجواء البادية والشتاء تحت النجوم</p>
+          <button type="button" class="watch-btn" onclick="watchTv()">▶️ تشغيل الحلقة في يوتيوب</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="messages-modal" class="modal hidden">
+      <div class="modal-content">
+        <div class="modal-top">
+          <h3>📜 سوالف السمرة</h3>
+          <button type="button" class="close-x" onclick="closeModal('messages-modal')">✕</button>
+        </div>
+        <div class="samrah-bar">
+          <p id="lock-status" class="lock-notice">🔒 مقفلة لين يخلص العداد</p>
+          <button type="button" id="toggle-samrah-btn" class="small-btn" onclick="toggleSamrah()">🌙 فتح تجريبي</button>
+        </div>
+        <div id="messages-list" class="messages-list"></div>
+      </div>
+    </div>
+  </div>
+  <script src="./script.js"></script>
+</body>
+</html>
+    </div>
