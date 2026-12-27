@@ -4,251 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>مخيمنا الشتوي ⛺🔥</title>
-  <style>
-    body {
-      background: linear-gradient(180deg, #060a17 0%, #101730 60%, #1c140f 100%);
-      color: #f5e6d3;
-      font-family: system-ui, -apple-system, sans-serif;
-      direction: rtl;
-      text-align: center;
-      margin: 0;
-      padding: 15px;
-      min-height: 100vh;
-    }
-    .app-wrapper { max-width: 430px; margin: 0 auto; }
-    .card-box {
-      background-color: rgba(24, 18, 22, 0.92);
-      padding: 25px;
-      border-radius: 24px;
-      border: 1px solid rgba(255, 183, 77, 0.25);
-    }
-    .camp-preview { font-size: 45px; margin-bottom: 10px; }
-    .subtitle { color: #cbb59d; font-size: 13px; margin-bottom: 15px; }
-    .char-picker-mini { text-align: right; margin-bottom: 15px; }
-    .char-picker-mini label, .modal-content label {
-      display: block;
-      font-size: 13px;
-      color: #ffb74d;
-      margin-bottom: 6px;
-    }
-    .options-row { display: flex; gap: 8px; margin-bottom: 14px; }
-    .opt-btn {
-      flex: 1;
-      background-color: #1a1216;
-      color: #cbb59d;
-      border: 1px solid #4a3525;
-      padding: 10px;
-      border-radius: 12px;
-      cursor: pointer;
-      font-size: 14px;
-    }
-    .opt-btn.active {
-      background-color: #d9531e;
-      color: white;
-      border-color: #ff8a50;
-      font-weight: bold;
-    }
-    .floating-nav {
-      display: flex;
-      justify-content: space-between;
-      margin-bottom: 10px;
-      padding: 0 5px;
-    }
-    .icon-circle {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background-color: rgba(38, 27, 32, 0.95);
-      border: 1px solid #5c4338;
-      font-size: 20px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
-    }
-    .share-circle { background-color: #2e5a36; border-color: #4caf50; }
-    .active-sound { background-color: #d9531e !important; border-color: #ff9800 !important; }
-    .header-info h1 { margin: 4px 0 8px; font-size: 24px; }
-    .timer-pill {
-      display: inline-block;
-      background-color: rgba(15, 20, 40, 0.9);
-      border: 1px solid #3c4670;
-      padding: 6px 14px;
-      border-radius: 20px;
-      font-size: 12px;
-      color: #ffb74d;
-      margin-bottom: 14px;
-    }
-    .main-stage {
-      background-color: #1a110b;
-      border-radius: 24px;
-      border: 2px solid #5c3d28;
-      overflow: hidden;
-      margin-bottom: 16px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.75);
-    }
-    .camp-svg { width: 100%; height: auto; display: block; }
-    .star-twinkle { animation: twinkle 2s infinite alternate; }
-    @keyframes twinkle { 0% { opacity: 0.3; } 100% { opacity: 1; } }
-    .flame-pulse { transform-origin: 0px 5px; animation: flameAnim 1.2s infinite alternate ease-in-out; }
-    @keyframes flameAnim {
-      0% { transform: scale(1) skewX(-2deg); }
-      50% { transform: scale(1.08) skewX(2deg); }
-      100% { transform: scale(0.96) skewX(-1deg); }
-    }
-    .stage-food-bar { background-color: #1f130c; border-top: 1px solid #4a3020; padding: 12px; }
-    .wood-pill {
-      display: inline-block;
-      background-color: #3d2516;
-      padding: 3px 12px;
-      border-radius: 12px;
-      font-size: 12px;
-      color: #ffe0b2;
-      margin-bottom: 6px;
-    }
-    .food-badges { font-size: 14px; font-weight: bold; color: #ffb74d; }
-    .mini-hint { font-size: 11px; color: #a1887f; margin-top: 4px; }
-    .bottom-actions { display: flex; flex-direction: column; gap: 10px; }
-    .main-btn {
-      background: linear-gradient(135deg, #e65100, #bf360c);
-      color: white;
-      border: none;
-      padding: 14px;
-      font-size: 16px;
-      border-radius: 14px;
-      cursor: pointer;
-      font-weight: bold;
-      width: 100%;
-      box-shadow: 0 4px 15px rgba(230, 81, 0, 0.4);
-    }
-    .secondary-btn {
-      background-color: rgba(38, 27, 32, 0.95);
-      color: #f5e6d3;
-      border: 1px solid #5c4338;
-      padding: 12px;
-      font-size: 14px;
-      border-radius: 14px;
-      cursor: pointer;
-      font-weight: bold;
-      width: 100%;
-    }
-    .modal {
-      position: fixed;
-      top: 0; left: 0; right: 0; bottom: 0;
-      background-color: rgba(0, 0, 0, 0.85);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 15px;
-      z-index: 100;
-    }
-    .hidden { display: none !important; }
-    .modal-content {
-      background-color: #241812;
-      padding: 20px;
-      border-radius: 18px;
-      width: 100%;
-      max-width: 380px;
-      text-align: right;
-      border: 1px solid #5c4338;
-      max-height: 85vh;
-      overflow-y: auto;
-    }
-    .modal-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
-    .modal-top h3 { margin: 0; font-size: 17px; color: #ffb74d; }
-    .close-x {
-      background: #3d281c;
-      color: #cbb59d;
-      border: none;
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      cursor: pointer;
-      font-weight: bold;
-    }
-    input, select, textarea {
-      width: 100%;
-      padding: 11px;
-      margin-bottom: 12px;
-      border-radius: 10px;
-      border: 1px solid #523828;
-      background-color: #140d09;
-      color: #f5e6d3;
-      box-sizing: border-box;
-      font-family: inherit;
-    }
-    .tv-retro-screen {
-      background: linear-gradient(135deg, #2c1e16, #140d09);
-      border-radius: 12px;
-      padding: 20px;
-      text-align: center;
-      border: 1px solid #4a3525;
-    }
-    .tv-badge {
-      display: inline-block;
-      background-color: rgba(217, 83, 30, 0.25);
-      color: #ffb74d;
-      border: 1px solid #d9531e;
-      font-size: 11px;
-      padding: 3px 10px;
-      border-radius: 20px;
-      margin-bottom: 8px;
-    }
-    .tv-show-title { font-size: 18px; font-weight: bold; color: #fff3e0; margin-bottom: 5px; }
-    .tv-show-desc { font-size: 12px; color: #cbb59d; margin-bottom: 15px; }
-    .watch-btn {
-      background-color: #c62828;
-      color: white;
-      border: none;
-      padding: 10px 20px;
-      border-radius: 20px;
-      font-size: 14px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-    .samrah-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background-color: #1a110b;
-      padding: 8px 12px;
-      border-radius: 10px;
-      margin-bottom: 12px;
-    }
-    .lock-notice { font-size: 12px; color: #ffb74d; margin: 0; }
-    .small-btn {
-      background-color: #3d281c;
-      color: #f5e6d3;
-      border: 1px solid #523828;
-      padding: 5px 10px;
-      border-radius: 8px;
-      font-size: 11px;
-      cursor: pointer;
-    }
-    .msg-card {
-      background-color: #1a110b;
-      border: 1px solid #4a3525;
-      padding: 12px;
-      border-radius: 12px;
-      margin-bottom: 10px;
-    }
-    .msg-header {
-      display: flex;
-      justify-content: space-between;
-      font-size: 12px;
-      color: #ffb74d;
-      margin-bottom: 5px;
-      font-weight: bold;
-    }
-    .msg-body { font-size: 14px; color: #f5e6d3; }
-    .blurred-text { filter: blur(5px); user-select: none; }
-  </style>
+  <link rel="stylesheet" href="./style.css">
 </head>
 <body>
 
+  <div class="night-sky">
+    <div class="stars"></div>
+  </div>
+
   <div class="app-wrapper">
-    <!-- شاشة البداية -->
     <div id="setup-screen" class="card-box">
       <div class="camp-preview">⛺🔥✨</div>
       <h1>انصب مخيمك الشتوي</h1>
@@ -272,7 +36,6 @@
       <button type="button" id="create-mashab-btn" class="main-btn">ادخل المخيم 🔥</button>
     </div>
 
-    <!-- شاشة المخيم الرئيسية -->
     <div id="mashab-screen" class="hidden">
       <div class="floating-nav">
         <button type="button" id="open-char-modal" class="icon-circle" title="تغيير الشخصية والاسم">🧥</button>
@@ -304,3 +67,130 @@
             </radialGradient>
             <linearGradient id="sandBack" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stop-color="#5c3a21"/>
+              <stop offset="100%" stop-color="#3b2313"/>
+            </linearGradient>
+            <linearGradient id="sandFront" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#7a4e2d"/>
+              <stop offset="100%" stop-color="#2e1a0d"/>
+            </linearGradient>
+            <radialGradient id="fireGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#ff9800" stop-opacity="0.65"/>
+              <stop offset="60%" stop-color="#ff5722" stop-opacity="0.2"/>
+              <stop offset="100%" stop-color="#ff5722" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="flameOuter" x1="0" y1="1" x2="0" y2="0">
+              <stop offset="0%" stop-color="#d84315"/>
+              <stop offset="60%" stop-color="#ff9800"/>
+              <stop offset="100%" stop-color="#ffeb3b"/>
+            </linearGradient>
+          </defs>
+
+          <rect width="400" height="290" fill="url(#skyGrad)"/>
+
+          <circle cx="50" cy="40" r="1.8" fill="#fff" class="star-twinkle"/>
+          <circle cx="120" cy="25" r="1.2" fill="#fff8dc"/>
+          <circle cx="190" cy="55" r="2" fill="#fff" class="star-twinkle"/>
+          <circle cx="260" cy="30" r="1.5" fill="#ffe082"/>
+          <circle cx="350" cy="65" r="1.8" fill="#fff" class="star-twinkle"/>
+
+          <circle cx="325" cy="52" r="42" fill="url(#moonGlow)"/>
+          <circle cx="325" cy="52" r="18" fill="#fffde7"/>
+
+          <path d="M0,185 Q120,145 250,180 T400,170 L400,290 L0,290 Z" fill="url(#sandBack)"/>
+
+          <g transform="translate(115, 110)">
+            <ellipse cx="85" cy="78" rx="95" ry="12" fill="rgba(0,0,0,0.45)"/>
+            <path d="M25,20 Q85,5 145,20 L175,75 L-5,75 Z" fill="#1c1917" stroke="#3e2723" stroke-width="1.5"/>
+            <line x1="25" y1="22" x2="145" y2="22" stroke="#d84315" stroke-width="3" stroke-dasharray="6,4"/>
+            <polygon points="45,22 125,22 140,75 30,75" fill="#3e2012"/>
+            <line x1="25" y1="20" x2="-18" y2="78" stroke="#8d6e63" stroke-width="1.2"/>
+            <line x1="145" y1="20" x2="188" y2="78" stroke="#8d6e63" stroke-width="1.2"/>
+          </g>
+
+          <path d="M0,205 Q180,180 400,210 L400,290 L0,290 Z" fill="url(#sandFront)"/>
+          <ellipse cx="200" cy="240" rx="110" ry="38" fill="url(#fireGlow)"/>
+
+          <g id="svg-character" transform="translate(88, 178)">
+            <ellipse cx="22" cy="72" rx="22" ry="6" fill="rgba(0,0,0,0.4)"/>
+            <path id="char-coat" d="M6,32 Q22,26 38,32 L44,70 L0,70 Z" fill="#4e342e" stroke="#271915" stroke-width="1.5"/>
+            <rect id="char-fur-trim" x="18" y="31" width="8" height="39" fill="#efebe9"/>
+            <path id="char-shawl-wrap" d="M8,31 Q22,42 36,31 L39,45 Q22,52 5,45 Z" fill="#d7ccc8" class="hidden"/>
+            <circle cx="22" cy="18" r="12" fill="#f5cba7"/>
+            <path id="char-headwear" d="M9,18 Q22,2 35,18 L37,34 L7,34 Z" fill="#1c1c1c"/>
+            <rect id="char-agal" x="11" y="9" width="22" height="3.5" rx="1.5" fill="#111111" class="hidden"/>
+            <circle cx="18" cy="18" r="1.5" fill="#212121"/>
+            <circle cx="26" cy="18" r="1.5" fill="#212121"/>
+          </g>
+
+          <g transform="translate(268, 212)">
+            <ellipse cx="22" cy="36" rx="24" ry="6" fill="rgba(0,0,0,0.4)"/>
+            <path d="M12,15 C6,22 6,34 18,34 C30,34 30,22 24,15 Z" fill="#ffb300" stroke="#e65100" stroke-width="1"/>
+            <polygon points="13,15 23,15 18,7" fill="#ffa000"/>
+            <path d="M10,20 Q0,15 2,10" fill="none" stroke="#ffb300" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M25,17 Q34,22 26,29" fill="none" stroke="#ffb300" stroke-width="2.5"/>
+            <rect x="-8" y="28" width="7" height="7" rx="1" fill="#fff"/>
+            <rect x="2" y="30" width="7" height="7" rx="1" fill="#fff"/>
+          </g>
+
+          <g id="campfire-group" transform="translate(200, 232)">
+            <rect x="-32" y="4" width="64" height="9" rx="4" transform="rotate(14)" fill="#4e342e" stroke="#271915"/>
+            <rect x="-32" y="4" width="64" height="9" rx="4" transform="rotate(-14)" fill="#3e2723" stroke="#1b110e"/>
+            <rect x="-25" y="8" width="50" height="8" rx="4" fill="#5d4037"/>
+            <circle cx="-10" cy="8" r="3" fill="#ff3d00"/>
+            <circle cx="8" cy="10" r="3.5" fill="#ff6d00"/>
+            <circle cx="0" cy="6" r="2.5" fill="#ffab00"/>
+            <g id="svg-flames" class="flame-pulse">
+              <path d="M0,-48 C18,-25 24,-5 0,8 C-24,-5 -18,-25 0,-48 Z" fill="url(#flameOuter)"/>
+              <path d="M0,-32 C10,-15 14,-2 0,7 C-14,-2 -10,-15 0,-32 Z" fill="#fff59d"/>
+            </g>
+          </g>
+        </svg>
+
+        <div class="stage-food-bar">
+          <div class="wood-pill">🪵 الحطب: <strong id="wood-count">0</strong></div>
+          <div id="food-items" class="food-badges">☕ قهوة وتمر</div>
+          <div id="next-food-hint" class="mini-hint">باقي ٣ حطبات وتنزل المراصيع!</div>
+        </div>
+      </div>
+
+      <div class="bottom-actions">
+        <button type="button" id="open-modal-btn" class="main-btn">🪵 ارمِ حطبة وسالفة</button>
+        <button type="button" id="open-messages-btn" class="secondary-btn">📜 السوالف المجمّعة (<span id="msg-count">0</span>)</button>
+      </div>
+    </div>
+
+    <div id="wood-modal" class="modal hidden">
+      <div class="modal-content">
+        <div class="modal-top">
+          <h3>🪵 ارمِ حطبتك في النار</h3>
+          <button type="button" class="close-x" onclick="closeModal('wood-modal')">✕</button>
+        </div>
+        <label>نوع الحطب:</label>
+        <select id="wood-type">
+          <option value="سمر">🪵 حطب سمر</option>
+          <option value="أرطى">🪵 حطب أرطى</option>
+          <option value="غضا">🪵 حطب غضا</option>
+        </select>
+        <label>مشروبك مع الجلسة:</label>
+        <select id="drink-type">
+          <option value="☕ قهوة سعودية">☕ قهوة سعودية</option>
+          <option value="🍵 شاهي جمر">🍵 شاهي جمر</option>
+          <option value="🥛 حليب كرك">🥛 حليب كرك</option>
+        </select>
+        <input type="text" id="sender-name" placeholder="اسمك الكريم">
+        <textarea id="message-text" placeholder="اكتب سالفتك، بيت شعر، أو دعوة..."></textarea>
+        <button type="button" id="submit-wood-btn" class="main-btn">ارمها في النار 🔥</button>
+      </div>
+    </div>
+
+    <div id="char-modal" class="modal hidden">
+      <div class="modal-content">
+        <div class="modal-top">
+          <h3>🧥 شخصيتك واسم المخيم</h3>
+          <button type="button" class="close-x" onclick="closeModal('char-modal')">✕</button>
+        </div>
+        <label>اسم المخيم:</label>
+        <input type="text" id="edit-owner-name" placeholder="اسم المخيم">
+        <label>الشخصية:</label>
+        <div class="options-row" id="modal-gender">
+          <button type="button" class="opt-btn" data-val="girl">بنت 👩🏻</button>
