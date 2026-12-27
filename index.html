@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>شبّة النار 🔥</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+  <div class="container">
+    <div id="setup-screen">
+      <div class="welcome-icon">🏕️🔥</div>
+      <h1>افتح مشبّك الشتوي</h1>
+      <p class="subtitle">سمّ مشبك باسمك، واجمع فيه حطب وسوالف أصحابك لين ليلة السمرة</p>
+      <input type="text" id="owner-name-input" placeholder="اكتب اسمك (مثلاً: أبو فلان أو العائلة)">
+      <button id="create-mashab-btn" class="main-btn">افتح المشب 🔥</button>
+    </div>
+
+    <div id="mashab-screen" class="hidden">
+      <div class="top-bar">
+        <button id="change-name-btn" class="small-btn">تغيير الاسم ✏️</button>
+        <button id="fire-sound-btn" class="small-btn">🔇 صوت الحطب</button>
+        <button id="share-btn" class="small-btn share-highlight">📤 اعزم أصحابك</button>
+      </div>
+
+      <audio id="fire-audio" loop preload="auto" src="https://google.com"></audio>
+
+      <h1 id="mashab-title">🔥 مشبّنا</h1>
+      <p class="subtitle">حياكم الله.. ارموا حطبكم وخلّوا سوالفكم للسمرة</p>
+
+      <div class="countdown-box">
+        <div class="countdown-label">⏳ باقي على موعد السمرة (ليلة الجمعة ٩م):</div>
+        <div id="countdown-timer" class="timer-digits">جاري الحساب...</div>
+        <button id="toggle-samrah-btn" class="tiny-btn">🌙 فتح تجريبي للسوالف</button>
+      </div>
+
+      <div id="tv-box" class="tv-container">
+        <div class="tv-header">
+          <span>📺 تلفزيون المشب: وضحى وابن عجلان</span>
+          <button id="toggle-tv-btn" class="tv-ctrl-btn">تصغير</button>
+        </div>
+        <div id="tv-screen" class="tv-frame">
+          <iframe width="100%" height="170" src="https://youtube.com" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+        </div>
+      </div>
+
+      <div class="fire-area">
+        <div class="dallah-row">🫖 &nbsp;&nbsp; <span id="fire-emoji" class="fire-animated">🔥</span> &nbsp;&nbsp; 🫖</div>
+        <div class="wood-logs">🪵🪵🪵</div>
+        <p class="wood-counter">عدد الحطب المجموع: <span id="wood-count">0</span></p>
+        
+        <div id="food-status" class="food-box">
+          <p class="food-title">سفرة الجمر الحالية:</p>
+          <div id="food-items" class="food-list">☕ قهوة وتمر (بداية الشبّة)</div>
+          <p id="next-food-hint" class="hint-text">باقي ٣ حطبات وتنزل المراصيع!</p>
+        </div>
+      </div>
+
+      <button id="open-modal-btn" class="main-btn">🪵 ارمِ حطبة في النار</button>
+
+      <div class="messages-section">
+        <h3>📜 سوالف الجلسة (<span id="msg-count">0</span>)</h3>
+        <p id="lock-status" class="lock-notice">🔒 السوالف مقفلة لين يخلص العداد وتبدأ السمرة</p>
+        <div id="messages-list" class="messages-list"></div>
+      </div>
+    </div>
+
+    <div id="wood-modal" class="modal hidden">
+      <div class="modal-content">
+        <h3>جهّز حطبتك وسالفتك</h3>
+        <label>نوع الحطب:</label>
+        <select id="wood-type">
+          <option value="سمر">حطب سمر</option>
+          <option value="أرطى">حطب أرطى</option>
+          <option value="غضا">حطب غضا</option>
+        </select>
+
+        <label>مشروبك مع الجلسة:</label>
+        <select id="drink-type">
+          <option value="☕ قهوة سعودية">☕ قهوة سعودية</option>
+          <option value="🍵 شاهي جمر">🍵 شاهي جمر</option>
+          <option value="🥛 حليب كرك">🥛 حليب كرك</option>
+        </select>
+
+        <input type="text" id="sender-name" placeholder="اسمك الكريم">
+        <textarea id="message-text" placeholder="اكتب سالفتك، بيت شعر، أو دعوة..."></textarea>
+
+        <div class="modal-buttons">
+          <button id="submit-wood-btn" class="main-btn">ارمها في النار 🔥</button>
+          <button id="close-modal-btn" class="cancel-btn">إغلاق</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
