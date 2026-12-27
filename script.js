@@ -1,48 +1,48 @@
-let savedMsgs = localStorage.getItem('mashabMessages');
-let messages = savedMsgs ? JSON.parse(savedMsgs) : new Array();
+var savedMsgs = localStorage.getItem('mashabMessages');
+var messages = savedMsgs ? JSON.parse(savedMsgs) : [];
 
-let savedProf = localStorage.getItem('mashabProfile');
-let userProfile = savedProf ? JSON.parse(savedProf) : {
+var savedProf = localStorage.getItem('mashabProfile');
+var userProfile = savedProf ? JSON.parse(savedProf) : {
   name: '',
   gender: 'girl',
   outfit: 'farwah'
 };
 
-let isSamrahStarted = false;
-let isSoundPlaying = false;
-let audioCtx = null;
-let fireNode = null;
+var isSamrahStarted = false;
+var isSoundPlaying = false;
+var audioCtx = null;
+var fireNode = null;
 
 function openModal(id) {
-  const el = document.getElementById(id);
+  var el = document.getElementById(id);
   if (el) el.classList.remove('hidden');
 }
 
 function closeModal(id) {
-  const el = document.getElementById(id);
+  var el = document.getElementById(id);
   if (el) el.classList.add('hidden');
 }
 
 function updateActiveButtons(groupId, activeValue) {
-  const buttons = document.querySelectorAll('#' + groupId + ' .opt-btn');
-  buttons.forEach(btn => {
-    if (btn.getAttribute('data-val') === activeValue) {
-      btn.classList.add('active');
+  var buttons = document.querySelectorAll('#' + groupId + ' .opt-btn');
+  for (var i = 0; i < buttons.length; i++) {
+    if (buttons[i].getAttribute('data-val') === activeValue) {
+      buttons[i].classList.add('active');
     } else {
-      btn.classList.remove('active');
+      buttons[i].classList.remove('active');
     }
-  });
+  }
 }
 
 function setupOptionGroup(groupId, callback) {
-  const buttons = document.querySelectorAll('#' + groupId + ' .opt-btn');
-  buttons.forEach(btn => {
-    btn.onclick = function() {
-      const val = this.getAttribute('data-val');
+  var buttons = document.querySelectorAll('#' + groupId + ' .opt-btn');
+  for (var i = 0; i < buttons.length; i++) {
+    buttons[i].onclick = function() {
+      var val = this.getAttribute('data-val');
       updateActiveButtons(groupId, val);
       callback(val);
     };
-  });
+  }
 }
 
 setupOptionGroup('setup-gender', function(val) { userProfile.gender = val; });
@@ -51,14 +51,14 @@ setupOptionGroup('modal-gender', function(val) { userProfile.gender = val; });
 setupOptionGroup('modal-outfit', function(val) { userProfile.outfit = val; });
 
 function renderCamp() {
-  const titleName = userProfile.name.startsWith('مخيم') ? userProfile.name : 'مخيم ' + userProfile.name;
+  var titleName = userProfile.name.indexOf('مخيم') === 0 ? userProfile.name : 'مخيم ' + userProfile.name;
   document.getElementById('mashab-title').innerText = '⛺ ' + titleName;
 
-  const headwear = document.getElementById('char-headwear');
-  const agal = document.getElementById('char-agal');
-  const coat = document.getElementById('char-coat');
-  const furTrim = document.getElementById('char-fur-trim');
-  const shawlWrap = document.getElementById('char-shawl-wrap');
+  var headwear = document.getElementById('char-headwear');
+  var agal = document.getElementById('char-agal');
+  var coat = document.getElementById('char-coat');
+  var furTrim = document.getElementById('char-fur-trim');
+  var shawlWrap = document.getElementById('char-shawl-wrap');
 
   if (headwear && agal) {
     if (userProfile.gender === 'boy') {
@@ -92,7 +92,7 @@ if (userProfile.name) {
 }
 
 document.getElementById('create-mashab-btn').onclick = function() {
-  const nameVal = document.getElementById('owner-name-input').value.trim();
+  var nameVal = document.getElementById('owner-name-input').value.trim();
   if (!nameVal) {
     alert('اكتب اسمك أول عشان ننصب لك المخيم!');
     return;
@@ -110,7 +110,7 @@ document.getElementById('open-char-modal').onclick = function() {
 };
 
 document.getElementById('save-char-btn').onclick = function() {
-  const newName = document.getElementById('edit-owner-name').value.trim();
+  var newName = document.getElementById('edit-owner-name').value.trim();
   if (newName) userProfile.name = newName;
   localStorage.setItem('mashabProfile', JSON.stringify(userProfile));
   renderCamp();
@@ -122,20 +122,20 @@ document.getElementById('open-modal-btn').onclick = function() { openModal('wood
 document.getElementById('open-messages-btn').onclick = function() { openModal('messages-modal'); };
 
 document.getElementById('watch-tv-btn').onclick = function() {
-  const query = encodeURIComponent('مسلسل وضحى وابن عجلان الحلقة 1');
+  var query = encodeURIComponent('مسلسل وضحى وابن عجلان الحلقة 1');
   window.open('https://youtube.com' + query, '_blank');
 };
 
 function startFireCrackling() {
-  const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+  var AudioContextClass = window.AudioContext || window.webkitAudioContext;
   audioCtx = new AudioContextClass();
-  const bufferSize = audioCtx.sampleRate * 3;
-  const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
-  const data = buffer.getChannelData(0);
+  var bufferSize = audioCtx.sampleRate * 3;
+  var buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+  var data = buffer.getChannelData(0);
 
-  for (let i = 0; i < bufferSize; i++) {
-    const rumble = (Math.random() * 2 - 1) * 0.04;
-    const crackle = Math.random() > 0.9985 ? (Math.random() * 2 - 1) * 0.6 : 0;
+  for (var i = 0; i < bufferSize; i++) {
+    var rumble = (Math.random() * 2 - 1) * 0.04;
+    var crackle = Math.random() > 0.9985 ? (Math.random() * 2 - 1) * 0.6 : 0;
     data[i] = rumble + crackle;
   }
 
@@ -143,7 +143,7 @@ function startFireCrackling() {
   fireNode.buffer = buffer;
   fireNode.loop = true;
 
-  const filter = audioCtx.createBiquadFilter();
+  var filter = audioCtx.createBiquadFilter();
   filter.type = 'lowpass';
   filter.frequency.value = 900;
 
@@ -153,16 +153,11 @@ function startFireCrackling() {
 }
 
 function stopFireCrackling() {
-  if (fireNode) {
-    fireNode.stop();
-    fireNode.disconnect();
-  }
-  if (audioCtx) {
-    audioCtx.close();
-  }
+  if (fireNode) { fireNode.stop(); fireNode.disconnect(); }
+  if (audioCtx) { audioCtx.close(); }
 }
 
-const fireSoundBtn = document.getElementById('fire-sound-btn');
+var fireSoundBtn = document.getElementById('fire-sound-btn');
 fireSoundBtn.onclick = function() {
   if (isSoundPlaying) {
     stopFireCrackling();
@@ -177,8 +172,8 @@ fireSoundBtn.onclick = function() {
 };
 
 document.getElementById('share-btn').onclick = function() {
-  const titleName = userProfile.name.startsWith('مخيم') ? userProfile.name : 'مخيم ' + userProfile.name;
-  const shareText = '⛺🔥 حياكم الله في ' + titleName + '!\nليلة قمرا ونجوم.. ارمِ حطبتك في النار وخلّ سالفتك للسمرة 🪵☕\nالرابط: ' + window.location.href;
+  var titleName = userProfile.name.indexOf('مخيم') === 0 ? userProfile.name : 'مخيم ' + userProfile.name;
+  var shareText = '⛺🔥 حياكم الله في ' + titleName + '!\nليلة قمرا ونجوم.. ارمِ حطبتك في النار وخلّ سالفتك للسمرة 🪵☕\nالرابط: ' + window.location.href;
   if (navigator.clipboard) {
     navigator.clipboard.writeText(shareText).then(function() {
       alert('✅ تم نسخ رسالة الدعوة والرابط! الصقها الحين لأصحابك.');
@@ -189,18 +184,18 @@ document.getElementById('share-btn').onclick = function() {
 };
 
 setInterval(function() {
-  const now = new Date();
-  const target = new Date(now);
-  const daysUntilThursday = (4 - now.getDay() + 7) % 7;
+  var now = new Date();
+  var target = new Date(now);
+  var daysUntilThursday = (4 - now.getDay() + 7) % 7;
   target.setDate(now.getDate() + daysUntilThursday);
   target.setHours(21, 0, 0, 0);
   if (now > target) target.setDate(target.getDate() + 7);
 
-  const diff = target - now;
-  const d = Math.floor(diff / (1000 * 60 * 60 * 24));
-  const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
-  const m = Math.floor((diff / 1000 / 60) % 60);
-  const s = Math.floor((diff / 1000) % 60);
+  var diff = target - now;
+  var d = Math.floor(diff / (1000 * 60 * 60 * 24));
+  var h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+  var m = Math.floor((diff / 1000 / 60) % 60);
+  var s = Math.floor((diff / 1000) % 60);
 
   document.getElementById('countdown-timer').innerText = d + 'ي : ' + h + 'س : ' + m + 'د : ' + s + 'ث';
 }, 1000);
@@ -213,18 +208,18 @@ document.getElementById('toggle-samrah-btn').onclick = function() {
 };
 
 function renderMessagesAndFood() {
-  const count = messages.length;
+  var count = messages.length;
   document.getElementById('wood-count').innerText = count;
   document.getElementById('msg-count').innerText = count;
 
-  const flames = document.getElementById('svg-flames');
+  var flames = document.getElementById('svg-flames');
   if (flames) {
-    const scale = Math.min(1 + (count * 0.08), 1.6);
+    var scale = Math.min(1 + (count * 0.08), 1.6);
     flames.style.transform = 'scale(' + scale + ')';
   }
 
-  let foods = ['☕ قهوة وتمر'];
-  let hint = '';
+  var foods = ['☕ قهوة وتمر'];
+  var hint = '';
   if (count >= 3) foods.push('🥞 مراصيع');
   if (count >= 5) foods.push('🍯 حنيني');
   if (count >= 8) foods.push('🍲 كبسة');
@@ -237,24 +232,25 @@ function renderMessagesAndFood() {
   document.getElementById('food-items').innerText = foods.join(' • ');
   document.getElementById('next-food-hint').innerText = hint;
 
-  const list = document.getElementById('messages-list');
+  var list = document.getElementById('messages-list');
   list.innerHTML = '';
-  messages.forEach(function(item) {
-    const card = document.createElement('div');
+  for (var i = 0; i < messages.length; i++) {
+    var item = messages[i];
+    var card = document.createElement('div');
     card.className = 'msg-card';
-    const textClass = isSamrahStarted ? 'msg-body' : 'msg-body blurred-text';
-    const textContent = isSamrahStarted ? item.text : 'هذه السالفة مخفية لين تبدأ السمرة';
+    var textClass = isSamrahStarted ? 'msg-body' : 'msg-body blurred-text';
+    var textContent = isSamrahStarted ? item.text : 'هذه السالفة مخفية لين تبدأ السمرة';
 
     card.innerHTML = '<div class="msg-header"><span>👤 ' + item.sender + ' (حطب ' + item.wood + ')</span><span>' + item.drink + '</span></div><div class="' + textClass + '">' + textContent + '</div>';
     list.appendChild(card);
-  });
+  }
 }
 
 document.getElementById('submit-wood-btn').onclick = function() {
-  const senderName = document.getElementById('sender-name').value.trim();
-  const message = document.getElementById('message-text').value.trim();
-  const wood = document.getElementById('wood-type').value;
-  const drink = document.getElementById('drink-type').value;
+  var senderName = document.getElementById('sender-name').value.trim();
+  var message = document.getElementById('message-text').value.trim();
+  var wood = document.getElementById('wood-type').value;
+  var drink = document.getElementById('drink-type').value;
 
   if (!senderName || !message) {
     alert('فضلاً اكتب اسمك وسالفتك!');
