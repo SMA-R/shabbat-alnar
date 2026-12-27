@@ -12,7 +12,7 @@
       <div class="camp-preview">⛺🔥✨</div>
       <h1>انصب مخيمك الشتوي</h1>
       <p class="subtitle">سمّ مخيمك واختر شخصيتك الشتوية قبل ما تستقبل ضيوفك</p>
-     <input type="text" id="owner-name-input" placeholder="اكتب اسم لمخيمك">
+      <input type="text" id="owner-name-input" placeholder="اكتب اسم لمخيمك">
       <div class="char-picker-mini">
         <label>اختر شخصيتك:</label>
         <div class="options-row" id="setup-gender">
@@ -25,18 +25,18 @@
           <button type="button" class="opt-btn" data-val="shawl" onclick="selectOption('setup-outfit', 'outfit', 'shawl')">شال دافئ</button>
         </div>
       </div>
-      <button type="button" class="main-btn" onclick="createMashab()">ادخل المخيم 🔥</button>
+      <button type="button" id="create-btn" class="main-btn" onclick="createMashab()">ادخل المخيم 🔥</button>
     </div>
 
     <div id="mashab-screen" class="hidden">
       <div class="floating-nav">
-        <button type="button" class="icon-circle" onclick="openCharSettings()">🧥</button>
+        <button type="button" id="char-settings-btn" class="icon-circle" onclick="openCharSettings()">🧥</button>
         <button type="button" id="fire-sound-btn" class="icon-circle" onclick="toggleFireSound()">🔇</button>
         <button type="button" class="icon-circle" onclick="openModal('tv-modal')">📺</button>
         <button type="button" class="icon-circle share-circle" onclick="shareCamp()">📤</button>
       </div>
       <div class="header-info">
-        <h1 id="mashab-title">⛺ مخيم سمر</h1>
+        <h1 id="mashab-title">⛺ مخيمنا</h1>
         <div class="timer-pill"><span>⏳ السمرة: </span><span id="countdown-timer">جاري الحساب...</span></div>
       </div>
       <div class="main-stage">
@@ -101,8 +101,11 @@
       <div class="bottom-actions">
         <button type="button" class="main-btn" onclick="openModal('wood-modal')">🪵 ارمِ حطبة وسالفة</button>
         <button type="button" class="secondary-btn" onclick="openModal('messages-modal')">📜 السوالف المجمّعة (<span id="msg-count">0</span>)</button>
+        <button type="button" id="new-camp-btn" class="tiny-btn hidden" onclick="createNewCampForVisitor()">⛺ أنشئ مخيمك الخاص بك</button>
       </div>
-      <div id="wood-modal" class="modal hidden">
+      <p style="font-size:10px; color:#8d6e63; margin-top:12px;">تنبيه: منصة ترفيهية، يُرجى عدم مشاركة معلومات شخصية حساسة.</p>
+    </div>
+<div id="wood-modal" class="modal hidden">
       <div class="modal-content">
         <div class="modal-top">
           <h3>🪵 ارمِ حطبتك في النار</h3>
@@ -122,7 +125,7 @@
         </select>
         <input type="text" id="sender-name" placeholder="اسمك الكريم">
         <textarea id="message-text" placeholder="اكتب سالفتك، بيت شعر، أو دعوة..."></textarea>
-        <button type="button" class="main-btn" onclick="submitWood()">ارمها في النار 🔥</button>
+        <button type="button" id="submit-wood-btn" class="main-btn" onclick="submitWood()">ارمها في النار 🔥</button>
       </div>
     </div>
 
@@ -177,7 +180,11 @@
       </div>
     </div>
   </div>
+
+  <script src="https://gstatic.com"></script>
+  <script src="https://gstatic.com"></script>
   <script src="./script.js"></script>
 </body>
 </html>
-    </div>
+
+    
