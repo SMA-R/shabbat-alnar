@@ -24,8 +24,6 @@
         <button id="share-btn" class="small-btn share-highlight">📤 اعزم أصحابك</button>
       </div>
 
-      <audio id="fire-audio" loop preload="auto" src="https://google.com"></audio>
-
       <h1 id="mashab-title">🔥 مشبّنا</h1>
       <p class="subtitle">حياكم الله.. ارموا حطبكم وخلّوا سوالفكم للسمرة</p>
 
@@ -35,13 +33,20 @@
         <button id="toggle-samrah-btn" class="tiny-btn">🌙 فتح تجريبي للسوالف</button>
       </div>
 
+      <!-- تلفزيون المشب -->
       <div id="tv-box" class="tv-container">
         <div class="tv-header">
           <span>📺 تلفزيون المشب: وضحى وابن عجلان</span>
           <button id="toggle-tv-btn" class="tv-ctrl-btn">تصغير</button>
         </div>
-        <div id="tv-screen" class="tv-frame">
-          <iframe width="100%" height="170" src="https://youtube.com" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        <div id="tv-screen" class="tv-retro-screen">
+          <div class="tv-static-overlay"></div>
+          <div class="tv-content">
+            <div class="tv-badge">القناة الأولى • دراما بدوية</div>
+            <div class="tv-show-title">مسلسل وضحى وابن عجلان</div>
+            <p class="tv-show-desc">أجواء السمرة والبادية في ليالي الشتاء</p>
+            <button id="watch-tv-btn" class="watch-btn">▶️ تشغيل المسلسل</button>
+          </div>
         </div>
       </div>
 
