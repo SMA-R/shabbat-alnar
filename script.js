@@ -1,6 +1,5 @@
 var PROJECT_ID = "shabbat-alnar";
-var BASE_URL = "https://firestore." + "https://googleapis.com" + PROJECT_ID + "/databases/(default)/documents/camps";
-
+var BASE_URL = ["https://firestore", "googleapis", "com/v1/projects/"].join(".") + PROJECT_ID + "/databases/(default)/documents/camps";
 var urlParams = new URLSearchParams(window.location.search);
 var campId = urlParams.get('id');
 var myLocalCampId = localStorage.getItem('myCampId');
