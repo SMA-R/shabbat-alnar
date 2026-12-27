@@ -34,21 +34,10 @@ function updateActiveButtons(groupId, activeValue) {
   }
 }
 
-function setupOptionGroup(groupId, callback) {
-  var buttons = document.querySelectorAll('#' + groupId + ' .opt-btn');
-  for (var i = 0; i < buttons.length; i++) {
-    buttons[i].onclick = function() {
-      var val = this.getAttribute('data-val');
-      updateActiveButtons(groupId, val);
-      callback(val);
-    };
-  }
+function selectOption(groupId, key, val) {
+  userProfile[key] = val;
+  updateActiveButtons(groupId, val);
 }
-
-setupOptionGroup('setup-gender', function(val) { userProfile.gender = val; });
-setupOptionGroup('setup-outfit', function(val) { userProfile.outfit = val; });
-setupOptionGroup('modal-gender', function(val) { userProfile.gender = val; });
-setupOptionGroup('modal-outfit', function(val) { userProfile.outfit = val; });
 
 function renderCamp() {
   var titleName = userProfile.name.indexOf('مخيم') === 0 ? userProfile.name : 'مخيم ' + userProfile.name;
@@ -91,7 +80,7 @@ if (userProfile.name) {
   renderCamp();
 }
 
-document.getElementById('create-mashab-btn').onclick = function() {
+function createMashab() {
   var nameVal = document.getElementById('owner-name-input').value.trim();
   if (!nameVal) {
     alert('اكتب اسمك أول عشان ننصب لك المخيم!');
@@ -100,31 +89,27 @@ document.getElementById('create-mashab-btn').onclick = function() {
   userProfile.name = nameVal;
   localStorage.setItem('mashabProfile', JSON.stringify(userProfile));
   renderCamp();
-};
+}
 
-document.getElementById('open-char-modal').onclick = function() {
+function openCharSettings() {
   document.getElementById('edit-owner-name').value = userProfile.name;
   updateActiveButtons('modal-gender', userProfile.gender);
   updateActiveButtons('modal-outfit', userProfile.outfit);
   openModal('char-modal');
-};
+}
 
-document.getElementById('save-char-btn').onclick = function() {
+function saveCharSettings() {
   var newName = document.getElementById('edit-owner-name').value.trim();
   if (newName) userProfile.name = newName;
   localStorage.setItem('mashabProfile', JSON.stringify(userProfile));
   renderCamp();
   closeModal('char-modal');
-};
+}
 
-document.getElementById('open-tv-modal').onclick = function() { openModal('tv-modal'); };
-document.getElementById('open-modal-btn').onclick = function() { openModal('wood-modal'); };
-document.getElementById('open-messages-btn').onclick = function() { openModal('messages-modal'); };
-
-document.getElementById('watch-tv-btn').onclick = function() {
+function watchTv() {
   var query = encodeURIComponent('مسلسل وضحى وابن عجلان الحلقة 1');
   window.open('https://youtube.com' + query, '_blank');
-};
+}
 
 function startFireCrackling() {
   var AudioContextClass = window.AudioContext || window.webkitAudioContext;
@@ -153,12 +138,17 @@ function startFireCrackling() {
 }
 
 function stopFireCrackling() {
-  if (fireNode) { fireNode.stop(); fireNode.disconnect(); }
-  if (audioCtx) { audioCtx.close(); }
+  if (fireNode) {
+    fireNode.stop();
+    fireNode.disconnect();
+  }
+  if (audioCtx) {
+    audioCtx.close();
+  }
 }
 
-var fireSoundBtn = document.getElementById('fire-sound-btn');
-fireSoundBtn.onclick = function() {
+function toggleFireSound() {
+  var fireSoundBtn = document.getElementById('fire-sound-btn');
   if (isSoundPlaying) {
     stopFireCrackling();
     fireSoundBtn.innerText = '🔇';
@@ -169,9 +159,9 @@ fireSoundBtn.onclick = function() {
     fireSoundBtn.classList.add('active-sound');
   }
   isSoundPlaying = !isSoundPlaying;
-};
+}
 
-document.getElementById('share-btn').onclick = function() {
+function shareCamp() {
   var titleName = userProfile.name.indexOf('مخيم') === 0 ? userProfile.name : 'مخيم ' + userProfile.name;
   var shareText = '⛺🔥 حياكم الله في ' + titleName + '!\nليلة قمرا ونجوم.. ارمِ حطبتك في النار وخلّ سالفتك للسمرة 🪵☕\nالرابط: ' + window.location.href;
   if (navigator.clipboard) {
@@ -181,7 +171,7 @@ document.getElementById('share-btn').onclick = function() {
   } else {
     alert(shareText);
   }
-};
+}
 
 setInterval(function() {
   var now = new Date();
@@ -200,12 +190,13 @@ setInterval(function() {
   document.getElementById('countdown-timer').innerText = d + 'ي : ' + h + 'س : ' + m + 'د : ' + s + 'ث';
 }, 1000);
 
-document.getElementById('toggle-samrah-btn').onclick = function() {
+function toggleSamrah() {
   isSamrahStarted = !isSamrahStarted;
-  this.innerText = isSamrahStarted ? '🔒 قفل' : '🌙 فتح تجريبي';
+  var btn = document.getElementById('toggle-samrah-btn');
+  btn.innerText = isSamrahStarted ? '🔒 قفل' : '🌙 فتح تجريبي';
   document.getElementById('lock-status').innerText = isSamrahStarted ? '🔥 بدأت السمرة!' : '🔒 مقفلة لين يخلص العداد';
   renderMessagesAndFood();
-};
+}
 
 function renderMessagesAndFood() {
   var count = messages.length;
@@ -246,7 +237,7 @@ function renderMessagesAndFood() {
   }
 }
 
-document.getElementById('submit-wood-btn').onclick = function() {
+function submitWood() {
   var senderName = document.getElementById('sender-name').value.trim();
   var message = document.getElementById('message-text').value.trim();
   var wood = document.getElementById('wood-type').value;
@@ -265,4 +256,4 @@ document.getElementById('submit-wood-btn').onclick = function() {
   document.getElementById('sender-name').value = '';
   document.getElementById('message-text').value = '';
   closeModal('wood-modal');
-};
+}
