@@ -1,13 +1,14 @@
 let messages = JSON.parse(localStorage.getItem('mashabMessages')) || [];
 let isSamrahStarted = false;
 let isSoundPlaying = false;
+let audioCtx = null;
+let fireNode = null;
 
 const setupScreen = document.getElementById('setup-screen');
 const mashabScreen = document.getElementById('mashab-screen');
 const mashabTitle = document.getElementById('mashab-title');
 const ownerInput = document.getElementById('owner-name-input');
 
-const fireAudio = document.getElementById('fire-audio');
 const fireSoundBtn = document.getElementById('fire-sound-btn');
 const tvScreen = document.getElementById('tv-screen');
 const toggleTvBtn = document.getElementById('toggle-tv-btn');
@@ -22,6 +23,62 @@ const messagesList = document.getElementById('messages-list');
 const lockStatus = document.getElementById('lock-status');
 const toggleSamrahBtn = document.getElementById('toggle-samrah-btn');
 const modal = document.getElementById('wood-modal');
+
+// توليد صوت طقطقة النار برمجياً بدون روابط خارجية
+function startFireCrackling() {
+  audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  const bufferSize = audioCtx.sampleRate * 3;
+  const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+  const data = buffer.getChannelData(0);
+
+  for (let i = 0; i < bufferSize; i++) {
+    // صوت وهج النار مع طقطقة الحطب العشوائية
+    const rumble = (Math.random() * 2 - 1) * 0.04;
+    const crackle = Math.random() > 0.9985 ? (Math.random() * 2 - 1) * 0.6 : 0;
+    data[i] = rumble + crackle;
+  }
+
+  fireNode = audioCtx.createBufferSource();
+  fireNode.buffer = buffer;
+  fireNode.loop = true;
+
+  const filter = audioCtx.createBiquadFilter();
+  filter.type = 'lowpass';
+  filter.frequency.value = 900;
+
+  fireNode.connect(filter);
+  filter.connect(audioCtx.destination);
+  fireNode.start();
+}
+
+function stopFireCrackling() {
+  if (fireNode) {
+    fireNode.stop();
+    fireNode.disconnect();
+  }
+  if (audioCtx) {
+    audioCtx.close();
+  }
+}
+
+fireSoundBtn.onclick = () => {
+  if (isSoundPlaying) {
+    stopFireCrackling();
+    fireSoundBtn.innerText = '🔇 صوت الحطب';
+    fireSoundBtn.classList.remove('active-sound');
+  } else {
+    startFireCrackling();
+    fireSoundBtn.innerText = '🔊 صوت الحطب شغال';
+    fireSoundBtn.classList.add('active-sound');
+  }
+  isSoundPlaying = !isSoundPlaying;
+};
+
+// تشغيل المسلسل
+document.getElementById('watch-tv-btn').onclick = () => {
+  const query = encodeURIComponent('مسلسل وضحى وابن عجلان الحلقة 1');
+  window.open('https://youtube.com' + query, '_blank');
+};
 
 function openMashab(name) {
   const formattedName = name.startsWith('مشب') ? name : 'مشب ' + name;
@@ -51,7 +108,6 @@ document.getElementById('change-name-btn').onclick = () => {
   setupScreen.classList.remove('hidden');
 };
 
-// زر دعوة الأصحاب ونسخ الرابط
 document.getElementById('share-btn').onclick = () => {
   const owner = localStorage.getItem('mashabOwnerName') || 'صاحب المشب';
   const shareText = `🔥 حياكم الله في ${owner.startsWith('مشب') ? owner : 'مشب ' + owner}!\nارمِ حطبتك في النار واختر مشروبك، وخلّ سالفتك للسمرة ليلة الجمعة 🪵☕\nرابط المشب: ${window.location.href}`;
@@ -63,15 +119,13 @@ document.getElementById('share-btn').onclick = () => {
   });
 };
 
-// حساب العداد التنازلي لليلة الجمعة (الخميس الساعة 9 مساءً)
 function startCountdown() {
   setInterval(() => {
     const now = new Date();
     const target = new Date(now);
-    // يوم الخميس رقمه 4 في الجافاسكربت (ليلة الجمعة)
     const daysUntilThursday = (4 - now.getDay() + 7) % 7;
     target.setDate(now.getDate() + daysUntilThursday);
-    target.setHours(21, 0, 0, 0); // الساعة 9 مساءً
+    target.setHours(21, 0, 0, 0);
 
     if (now > target) {
       target.setDate(target.getDate() + 7);
@@ -87,19 +141,6 @@ function startCountdown() {
   }, 1000);
 }
 startCountdown();
-
-fireSoundBtn.onclick = () => {
-  if (isSoundPlaying) {
-    fireAudio.pause();
-    fireSoundBtn.innerText = '🔇 صوت الحطب';
-    fireSoundBtn.classList.remove('active-sound');
-  } else {
-    fireAudio.play();
-    fireSoundBtn.innerText = '🔊 صوت الحطب شغال';
-    fireSoundBtn.classList.add('active-sound');
-  }
-  isSoundPlaying = !isSoundPlaying;
-};
 
 toggleTvBtn.onclick = () => {
   tvScreen.classList.toggle('hidden');
