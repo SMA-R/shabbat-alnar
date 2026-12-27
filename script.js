@@ -10,8 +10,15 @@ let isSoundPlaying = false;
 let audioCtx = null;
 let fireNode = null;
 
-function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
-function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+function openModal(id) {
+  const el = document.getElementById(id);
+  if (el) el.classList.remove('hidden');
+}
+
+function closeModal(id) {
+  const el = document.getElementById(id);
+  if (el) el.classList.add('hidden');
+}
 
 function setupOptionGroup(groupId, callback) {
   const buttons = document.querySelectorAll(`#${groupId} .opt-btn`);
@@ -33,7 +40,6 @@ function renderCamp() {
   const titleName = userProfile.name.startsWith('مخيم') ? userProfile.name : 'مخيم ' + userProfile.name;
   document.getElementById('mashab-title').innerText = '⛺ ' + titleName;
 
-  // تحديث شكل الشخصية في الرسمة (SVG)
   const headwear = document.getElementById('char-headwear');
   const coat = document.getElementById('char-coat');
   if (headwear && coat) {
@@ -109,8 +115,13 @@ function startFireCrackling() {
 }
 
 function stopFireCrackling() {
-  if (fireNode) { fireNode.stop(); fireNode.disconnect(); }
-  if (audioCtx) { audioCtx.close(); }
+  if (fireNode) {
+    fireNode.stop();
+    fireNode.disconnect();
+  }
+  if (audioCtx) {
+    audioCtx.close();
+  }
 }
 
 const fireSoundBtn = document.getElementById('fire-sound-btn');
@@ -130,9 +141,13 @@ fireSoundBtn.onclick = () => {
 document.getElementById('share-btn').onclick = () => {
   const titleName = userProfile.name.startsWith('مخيم') ? userProfile.name : 'مخيم ' + userProfile.name;
   const shareText = `⛺🔥 حياكم الله في ${titleName}!\nليلة قمرا ونجوم.. ارمِ حطبتك في النار وخلّ سالفتك للسمرة 🪵☕\nالرابط: ${window.location.href}`;
-  navigator.clipboard.writeText(shareText).then(() => {
-    alert('✅ تم نسخ رسالة الدعوة والرابط! الصقها الحين لأصحابك.');
-  }).catch(() => alert(shareText));
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(shareText).then(() => {
+      alert('✅ تم نسخ رسالة الدعوة والرابط! الصقها الحين لأصحابك.');
+    });
+  } else {
+    alert(shareText);
+  }
 };
 
 setInterval(() => {
@@ -164,7 +179,6 @@ function renderMessagesAndFood() {
   document.getElementById('wood-count').innerText = count;
   document.getElementById('msg-count').innerText = count;
 
-  // تكبير النار في الرسمة حسب عدد الحطب
   const flames = document.getElementById('svg-flames');
   if (flames) {
     const scale = Math.min(1 + (count * 0.08), 1.6);
